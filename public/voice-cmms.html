@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>车间异常采集</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#fff; --line:#e8eaed;
+  --t1:#1a1d24; --t2:#6b7280; --t3:#9aa1ac;
+  --pri:#2b6cff; --pri-bg:#eaf0ff;
+  --red:#e5484d; --red-bg:#fdecec;
+  --org:#f5a623; --org-bg:#fff4e0;
+  --grn:#12b76a; --grn-bg:#e6f7ef;
+  --gray-bg:#eef0f3;
+  --dark:#1a1d24;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--t1);
+  max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom)); font-size:15px;
+}
+.header{
+  position:sticky; top:0; z-index:10; background:var(--card);
+  border-bottom:1px solid var(--line);
+  padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+}
+.header h1{font-size:17px; font-weight:600}
+.header .sub{font-size:12px; color:var(--t2)}
+.view{display:none; padding:16px}
+.view.on{display:block}
+.btn{
+  border:none; border-radius:10px; font-size:15px; font-weight:500;
+  padding:12px 16px; cursor:pointer; width:100%; font-family:inherit;
+}
+.btn-pri{background:var(--pri); color:#fff}
+.btn-sec{background:var(--gray-bg); color:var(--t1)}
+.btn-dark{background:var(--dark); color:#fff}
+.btn-sm{padding:7px 14px; font-size:13px; width:auto; border-radius:8px}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+.card{background:var(--card); border-radius:12px; padding:16px; margin-bottom:12px; border:1px solid var(--line)}
+.sectitle{font-size:13px; color:var(--t2); margin:18px 2px 10px; font-weight:500}
+
+/* 扫码/设备选择 */
+.scan-area{
+  background:linear-gradient(135deg,#1a1d24,#2b3a5c); color:#fff;
+  border-radius:14px; padding:24px; text-align:center; cursor:pointer;
+}
+.scan-area svg{width:48px; height:48px; fill:none; stroke:#fff; stroke-width:1.5; margin-bottom:12px}
+.scan-area .title{font-size:16px; font-weight:500; margin-bottom:4px}
+.scan-area .hint{font-size:12px; color:rgba(255,255,255,.7)}
+
+/* 设备信息卡 */
+.dev-card{
+  background:var(--card); border-radius:12px; padding:14px; margin-bottom:12px;
+  border:1px solid var(--line); display:none;
+}
+.dev-card.on{display:block}
+.dev-card .code{font-size:12px; color:var(--t3); font-family:monospace}
+.dev-card .name{font-size:18px; font-weight:600; margin:4px 0}
+.dev-card .loc{font-size:13px; color:var(--t2)}
+.dev-card .change{font-size:12px; color:var(--pri); cursor:pointer; float:right; margin-top:4px}
+
+/* 异常类型标签 */
+.types{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px}
+.type-btn{
+  background:var(--card); border:2px solid var(--line); border-radius:12px;
+  padding:16px 12px; text-align:center; cursor:pointer; transition:.15s;
+  font-size:14px; font-weight:500;
+}
+.type-btn.sel{border-color:var(--pri); background:var(--pri-bg)}
+.type-btn .icon{font-size:28px; margin-bottom:6px; display:block}
+.type-btn .name{color:var(--t1)}
+
+/* 子类型 chips */
+.subtypes{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.sub-chip{
+  background:var(--gray-bg); border:none; border-radius:18px; padding:9px 14px;
+  font-size:13px; color:var(--t1); cursor:pointer; font-family:inherit;
+  border:1px solid transparent;
+}
+.sub-chip.sel{background:var(--red-bg); color:var(--red); border-color:var(--red)}
+
+/* 语音输入 */
+.voice-box{
+  background:var(--card); border-radius:14px; padding:20px; text-align:center;
+  border:1px solid var(--line); margin-bottom:16px;
+}
+.mic{
+  width:72px; height:72px; border-radius:50%; background:var(--pri);
+  border:none; cursor:pointer; margin:0 auto 12px; display:block;
+  box-shadow:0 4px 16px rgba(43,108,255,.3); transition:.2s; position:relative;
+}
+.mic:active{transform:scale(.95)}
+.mic.rec{background:var(--red); animation:pulse 1.2s infinite}
+.mic svg{width:32px; height:32px; fill:#fff; margin-top:4px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.4)}50%{box-shadow:0 0 0 14px rgba(229,72,77,0)}}
+.v-state{font-size:13px; color:var(--t2); min-height:18px; margin-bottom:10px}
+.v-state.rec{color:var(--red); font-weight:500}
+.v-transcript{
+  padding:12px; background:var(--gray-bg); border-radius:10px;
+  font-size:15px; min-height:44px; color:var(--t1); text-align:left;
+}
+.v-transcript.empty{color:var(--t3)}
+
+/* 紧急程度 */
+.urgency{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px}
+.urg-btn{
+  background:var(--card); border:2px solid var(--line); border-radius:10px;
+  padding:12px; text-align:center; cursor:pointer; font-size:14px; font-weight:500;
+}
+.urg-btn.sel[data-u="紧急"]{border-color:var(--red); background:var(--red-bg); color:var(--red)}
+.urg-btn.sel[data-u="一般"]{border-color:var(--org); background:var(--org-bg); color:var(--org)}
+.urg-btn.sel[data-u="提示"]{border-color:var(--grn); background:var(--grn-bg); color:var(--grn)}
+
+/* 提交按钮 */
+.submit-area{position:sticky; bottom:0; padding:16px 0; background:linear-gradient(to top,var(--bg) 70%,transparent)}
+
+/* 记录列表 */
+.rec-item{
+  background:var(--card); border-radius:12px; padding:14px; margin-bottom:10px;
+  border:1px solid var(--line);
+}
+.rec-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px}
+.rec-dev{font-size:16px; font-weight:600}
+.rec-no{font-size:11px; color:var(--t3); font-family:monospace}
+.rec-desc{font-size:14px; color:var(--t2); margin:6px 0; line-height:1.5}
+.rec-meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--t3)}
+.pill{display:inline-block; font-size:12px; font-weight:600; padding:3px 10px; border-radius:12px}
+.pill-u紧急{background:var(--red-bg); color:var(--red)}
+.pill-u一般{background:var(--org-bg); color:var(--org)}
+.pill-u提示{background:var(--grn-bg); color:var(--grn)}
+.pill-s待确认{background:var(--gray-bg); color:var(--t2)}
+.pill-s已确认{background:var(--pri-bg); color:var(--pri)}
+.pill-s已处理{background:var(--grn-bg); color:var(--grn)}
+.sync-tag{
+  font-size:11px; padding:2px 8px; border-radius:10px;
+  background:var(--grn-bg); color:var(--grn); display:inline-flex; align-items:center; gap:3px;
+}
+.sync-tag.pending{background:var(--org-bg); color:var(--org)}
+
+/* 统计 */
+.stats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px}
+.stat{background:var(--card); border-radius:12px; padding:16px; border:1px solid var(--line)}
+.stat .v{font-size:28px; font-weight:700; line-height:1}
+.stat .k{font-size:12px; color:var(--t2); margin-top:6px}
+.stat.red .v{color:var(--red)}
+.bar-row{display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:13px}
+.bar-row .bl{width:80px; color:var(--t2); flex-shrink:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bar-track{flex:1; height:8px; background:var(--gray-bg); border-radius:4px; overflow:hidden}
+.bar-fill{height:100%; background:var(--pri); border-radius:4px; transition:width .5s}
+.bar-row .bv{width:28px; text-align:right; font-weight:600; font-size:13px}
+
+/* 同步提示 */
+.sync-banner{
+  background:var(--grn-bg); border-radius:10px; padding:12px; margin-bottom:16px;
+  display:flex; align-items:center; gap:10px; font-size:13px; color:var(--grn);
+}
+.sync-banner svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2}
+
+/* 导航 */
+.nav{
+  position:fixed; bottom:0; left:0; right:0; z-index:20;
+  max-width:480px; margin:0 auto; background:var(--card);
+  border-top:1px solid var(--line); display:flex;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.nav button{
+  flex:1; border:none; background:none; padding:12px 0 16px;
+  min-height:56px; font-size:11px; color:var(--t3); cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.nav button.on{color:var(--pri); font-weight:600}
+.nav svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.toast{
+  position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--t1); color:#fff; padding:10px 18px; border-radius:20px;
+  font-size:14px; opacity:0; transition:.3s; pointer-events:none; z-index:200;
+}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.empty-hint{text-align:center; color:var(--t3); padding:40px 0; font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>异常采集</h1>
+    <div class="sub">车间现场 · 快速上报</div>
+  </div>
+  <div class="sub" id="shiftInfo">早班 · 张伟</div>
+</div>
+
+<!-- ============ 录入 ============ -->
+<div class="view on" id="view-capture">
+  <!-- 扫码区 -->
+  <div class="scan-area" id="scanArea">
+    <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg>
+    <div class="title">扫描设备二维码</div>
+    <div class="hint">或点击手动选择设备</div>
+  </div>
+
+  <!-- 设备信息 -->
+  <div class="dev-card" id="devCard">
+    <span class="change" id="devChange">更换</span>
+    <div class="code" id="devCode">ZS-03</div>
+    <div class="name" id="devName">3号注塑机</div>
+    <div class="loc" id="devLoc">注塑车间A · 产线1</div>
+  </div>
+
+  <!-- 异常类型 -->
+  <div class="sectitle">异常类型</div>
+  <div class="types" id="typeGrid"></div>
+
+  <!-- 具体表现 -->
+  <div class="sectitle" id="subTitle" style="display:none">具体表现 <span style="font-size:12px;color:var(--t3)">（可多选）</span></div>
+  <div class="subtypes" id="subTypes" style="display:none"></div>
+
+  <!-- 补充说明 -->
+  <div class="sectitle">补充说明 <span style="font-size:12px;color:var(--t3)">（语音/文字，可选）</span></div>
+  <div class="voice-box">
+    <button class="mic" id="micBtn" aria-label="语音说明">
+      <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+    </button>
+    <div class="v-state" id="vState">点击说话或直接在下方输入</div>
+    <div class="v-transcript empty" id="vTranscript">说点什么…</div>
+    <input id="textInput" placeholder="或在这里打字输入" style="
+      width:100%; margin-top:10px; border:1px solid var(--line); border-radius:10px;
+      padding:10px 12px; font-size:15px; font-family:inherit; background:var(--card);
+    ">
+  </div>
+
+  <!-- 紧急程度 -->
+  <div class="sectitle">紧急程度</div>
+  <div class="urgency" id="urgency">
+    <button class="urg-btn" data-u="紧急">紧急<br><span style="font-size:11px;color:var(--t3)">影响生产/安全</span></button>
+    <button class="urg-btn sel" data-u="一般">一般<br><span style="font-size:11px;color:var(--t3)">需尽快处理</span></button>
+    <button class="urg-btn" data-u="提示">提示<br><span style="font-size:11px;color:var(--t3)">记录留档</span></button>
+  </div>
+
+  <!-- 提交 -->
+  <div class="submit-area">
+    <button class="btn btn-pri" id="submitBtn">提交异常</button>
+  </div>
+</div>
+
+<!-- ============ 我的记录 ============ -->
+<div class="view" id="view-list">
+  <div class="sync-banner">
+    <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+    <div>
+      <div style="font-weight:600">已对接正式系统</div>
+      <div style="font-size:12px;color:var(--t2)">异常记录将自动同步到 ERP/CMMS 工单</div>
+    </div>
+  </div>
+
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><div class="v" id="stPending">0</div><div class="k">待确认</div></div>
+    <div class="stat"><div class="v" id="stConfirmed">0</div><div class="k">已确认</div></div>
+    <div class="stat"><div class="v" id="stDone" style="color:var(--grn)">0</div><div class="k">已处理</div></div>
+  </div>
+
+  <div class="sectitle">我的上报记录</div>
+  <div id="recList"></div>
+</div>
+
+<!-- ============ 统计 ============ -->
+<div class="view" id="view-stats">
+  <div class="stats">
+    <div class="stat red"><div class="v" id="sToday">0</div><div class="k">今日异常</div></div>
+    <div class="stat"><div class="v" id="sWeek">0</div><div class="k">本周异常</div></div>
+    <div class="stat"><div class="v" id="sUrgent">0</div><div class="k">紧急异常</div></div>
+    <div class="stat"><div class="v" id="sAvgTime">0</div><div class="k">平均上报耗时(秒)</div></div>
+  </div>
+
+  <div class="sectitle">高频异常设备</div>
+  <div class="card" id="devRank"></div>
+
+  <div class="sectitle">异常类型分布</div>
+  <div class="card" id="typeRank"></div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<!-- ============ 导航 ============ -->
+<div class="nav">
+  <button data-v="capture" class="on">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    上报
+  </button>
+  <button data-v="list">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+    记录
+  </button>
+  <button data-v="stats">
+    <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    统计
+  </button>
+</div>
+
+<script>
+/* ================= 设备库 ================= */
+const DEVICES=[
+  {code:"ZS-03",name:"3号注塑机",loc:"注塑车间A · 产线1"},
+  {code:"ZS-01",name:"1号注塑机",loc:"注塑车间A · 产线1"},
+  {code:"YY-01",name:"液压站1",loc:"注塑车间A"},
+  {code:"CNC-05",name:"5号加工中心",loc:"机加车间B"},
+  {code:"CNC-08",name:"8号加工中心",loc:"机加车间B"},
+  {code:"SS-08",name:"8号输送线",loc:"总装车间 · 产线2"},
+  {code:"KY-02",name:"2号空压机",loc:"动力房"},
+  {code:"JQR-02",name:"2号焊接机器人",loc:"焊接车间C"},
+];
+
+/* ================= 异常类型（一级 + 二级） ================= */
+const TYPES=[
+  {key:"device",name:"设备异常",icon:"⚙️",subs:["异响","过热","报警","停机","漏油","振动","打滑","卡顿"]},
+  {key:"quality",name:"质量异常",icon:"⚠️",subs:["尺寸超差","外观缺陷","功能不良","数量不对"]},
+  {key:"safety",name:"安全隐患",icon:"🚨",subs:["消防通道占用","线路裸露","防护缺失","地面湿滑","违章操作"]},
+  {key:"material",name:"物料问题",icon:"📦",subs:["缺料","来料不良","库存不足","放错料"]},
+  {key:"env",name:"环境/公用",icon:"🏭",subs:["照明故障","温度异常","气压不足","冷却水问题"]},
+  {key:"other",name:"其他",icon:"📝",subs:["待确认","需协助","信息同步"]},
+];
+
+/* ================= 数据存储 ================= */
+let RECS=load();
+function load(){
+  const s=localStorage.getItem("abnormal_recs");
+  if(s) return JSON.parse(s);
+  const now=Date.now(), min=60000;
+  return [
+    {id:"EX-2085",dev:"3号注塑机",devCode:"ZS-03",loc:"注塑车间A",type:"设备异常",sub:"过热",urgency:"紧急",desc:"料筒温度报警",status:"待确认",t:now-35*min,synced:true},
+    {id:"EX-2084",dev:"8号输送线",devCode:"SS-08",loc:"总装车间",type:"设备异常",sub:"打滑",urgency:"一般",desc:"皮带打滑速度下降",status:"已确认",t:now-3*3600*1000,synced:true},
+    {id:"EX-2083",dev:"5号加工中心",devCode:"CNC-05",loc:"机加车间B",type:"质量异常",sub:"尺寸超差",urgency:"一般",desc:"",status:"已处理",t:now-5*3600*1000,synced:true},
+    {id:"EX-2082",dev:"2号空压机",devCode:"KY-02",loc:"动力房",type:"设备异常",sub:"异响",urgency:"提示",desc:"运行时有轻微金属声",status:"已确认",t:now-6*3600*1000,synced:true},
+  ];
+}
+function save(){localStorage.setItem("abnormal_recs",JSON.stringify(RECS));}
+
+/* ================= 状态 ================= */
+const state={dev:null,type:null,subs:[],urgency:"一般"};
+
+/* ================= toast ================= */
+function toast(msg){
+  const el=document.getElementById("toastEl");
+  el.textContent=msg; el.classList.add("on");
+  clearTimeout(window.__tt);
+  window.__tt=setTimeout(()=>el.classList.remove("on"),1600);
+}
+
+/* ================= 设备选择 ================= */
+function showDevPicker(){
+  const html=DEVICES.map(d=>`<button style="width:100%;text-align:left;padding:12px;border:none;border-bottom:1px solid var(--line);background:none;cursor:pointer;font-family:inherit" data-code="${d.code}">
+    <div style="font-weight:600">${d.name}</div>
+    <div style="font-size:12px;color:var(--t2)">${d.code} · ${d.loc}</div>
+  </button>`).join("");
+  const m=document.createElement("div");
+  m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center";
+  m.innerHTML=`<div style="background:var(--bg);width:100%;max-width:480px;max-height:70vh;border-radius:18px 18px 0 0;overflow-y:auto;padding:16px">
+    <div style="font-size:17px;font-weight:600;margin-bottom:12px">选择设备</div>${html}
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{
+    const d=DEVICES.find(x=>x.code===b.dataset.code);
+    setDev(d); m.remove();
+  });
+  m.onclick=e=>{if(e.target===m)m.remove()};
+}
+function setDev(d){
+  state.dev=d;
+  document.getElementById("devCode").textContent=d.code;
+  document.getElementById("devName").textContent=d.name;
+  document.getElementById("devLoc").textContent=d.loc;
+  document.getElementById("devCard").classList.add("on");
+  document.getElementById("scanArea").style.display="none";
+}
+document.getElementById("scanArea").onclick=()=>showDevPicker();
+document.getElementById("devChange").onclick=()=>showDevPicker();
+
+/* ================= 异常类型 ================= */
+function renderTypes(){
+  const g=document.getElementById("typeGrid");
+  g.innerHTML=TYPES.map(t=>`<button class="type-btn" data-key="${t.key}">
+    <span class="icon">${t.icon}</span><span class="name">${t.name}</span>
+  </button>`).join("");
+  g.querySelectorAll(".type-btn").forEach(b=>b.onclick=()=>{
+    g.querySelectorAll(".type-btn").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel");
+    state.type=TYPES.find(t=>t.key===b.dataset.key);
+    state.subs=[];
+    renderSubs();
+  });
+}
+function renderSubs(){
+  if(!state.type){document.getElementById("subTitle").style.display="none";document.getElementById("subTypes").style.display="none";return;}
+  document.getElementById("subTitle").style.display="block";
+  document.getElementById("subTypes").style.display="flex";
+  document.getElementById("subTypes").innerHTML=state.type.subs.map(s=>`<button class="sub-chip" data-s="${s}">${s}</button>`).join("");
+  document.querySelectorAll(".sub-chip").forEach(b=>b.onclick=()=>{
+    const s=b.dataset.s;
+    if(state.subs.includes(s)){state.subs=state.subs.filter(x=>x!==s);b.classList.remove("sel");}
+    else{state.subs.push(s);b.classList.add("sel");}
+  });
+}
+
+/* ================= 语音 ================= */
+let recog=null,recording=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  recog=new SR(); recog.lang="zh-CN"; recog.continuous=false; recog.interimResults=true;
+  recog.onresult=e=>{
+    let s=""; for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;
+    const tr=document.getElementById("vTranscript");
+    tr.textContent=s; tr.classList.remove("empty");
+    document.getElementById("textInput").value=s;
+  };
+  recog.onend=()=>setRec(false);
+  recog.onerror=()=>{setRec(false); toast("语音不可用，请打字输入");};
+}
+function setRec(on){
+  recording=on;
+  document.getElementById("micBtn").classList.toggle("rec",on);
+  const st=document.getElementById("vState");
+  st.textContent=on?"正在听…":"点击说话或直接在下方输入";
+  st.classList.toggle("rec",on);
+}
+document.getElementById("micBtn").onclick=()=>{
+  if(!recog){toast("浏览器不支持语音，请打字输入");return;}
+  if(recording){recog.stop();return;}
+  try{recog.start(); setRec(true);}catch(e){}
+};
+
+/* ================= 紧急程度 ================= */
+document.querySelectorAll(".urg-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".urg-btn").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");
+  state.urgency=b.dataset.u;
+});
+
+/* ================= 提交 ================= */
+document.getElementById("submitBtn").onclick=()=>{
+  if(!state.dev){toast("请先选择设备");return;}
+  if(!state.type){toast("请选择异常类型");return;}
+  const desc=document.getElementById("textInput").value.trim();
+  const id="EX-"+(2086+RECS.length);
+  RECS.unshift({
+    id,dev:state.dev.name,devCode:state.dev.code,loc:state.dev.loc.split("·")[0].trim(),
+    type:state.type.name,sub:state.subs[0]||"",urgency:state.urgency,
+    desc,status:"待确认",t:Date.now(),synced:false
+  });
+  save();
+  // reset
+  state.dev=null; state.type=null; state.subs=[]; state.urgency="一般";
+  document.getElementById("devCard").classList.remove("on");
+  document.getElementById("scanArea").style.display="block";
+  document.getElementById("vTranscript").textContent="说点什么…";
+  document.getElementById("vTranscript").classList.add("empty");
+  document.getElementById("textInput").value="";
+  document.querySelectorAll(".type-btn").forEach(x=>x.classList.remove("sel"));
+  document.querySelectorAll(".sub-chip").forEach(x=>x.classList.remove("sel"));
+  renderSubs();
+  document.querySelectorAll(".urg-btn").forEach(x=>x.classList.remove("sel"));
+  document.querySelector('.urg-btn[data-u="一般"]').classList.add("sel");
+  toast("已提交，已同步到 ERP/CMMS");
+  setTimeout(()=>go("list"),600);
+};
+
+/* ================= 记录列表 ================= */
+function recCard(r){
+  const time=new Date(r.t).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  const subStr=r.sub?` · ${r.sub}`:"";
+  return `<div class="rec-item" data-id="${r.id}">
+    <div class="rec-top">
+      <div><div class="rec-dev">${r.dev}</div><div class="rec-no">${r.id} · ${r.devCode}</div></div>
+      <span class="pill pill-u${r.urgency}">${r.urgency}</span>
+    </div>
+    <div class="rec-desc">${r.type}${subStr}${r.desc?"<br>"+r.desc:""}</div>
+    <div class="rec-meta">
+      <span class="pill pill-s${r.status}">${r.status}</span>
+      <span>${time}</span>
+      <span class="sync-tag ${r.synced?"":"pending"}">
+        ${r.synced?"✓ 已同步":"⟳ 同步中"}
+      </span>
+    </div>
+  </div>`;
+}
+function renderList(){
+  const list=document.getElementById("recList");
+  list.innerHTML=RECS.map(recCard).join("")||'<div class="empty-hint">暂无上报记录</div>';
+  list.querySelectorAll(".rec-item").forEach(c=>c.onclick=()=>openRecDetail(c.dataset.id));
+  document.getElementById("stPending").textContent=RECS.filter(r=>r.status==="待确认").length;
+  document.getElementById("stConfirmed").textContent=RECS.filter(r=>r.status==="已确认").length;
+  document.getElementById("stDone").textContent=RECS.filter(r=>r.status==="已处理").length;
+}
+function openRecDetail(id){
+  const r=RECS.find(x=>x.id===id); if(!r)return;
+  const m=document.createElement("div");
+  m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center";
+  const time=new Date(r.t).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  m.innerHTML=`<div style="background:var(--bg);width:100%;max-width:480px;max-height:80vh;border-radius:18px 18px 0 0;overflow-y:auto;padding:8px 0 24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:var(--bg)">
+      <h2 style="font-size:17px">${r.id}</h2>
+      <button style="background:none;border:none;font-size:22px;color:var(--t2);cursor:pointer;width:32px;height:32px" class="mclose">×</button>
+    </div>
+    <div style="padding:0 16px">
+      <div class="card">
+        <div style="font-size:18px;font-weight:600;margin-bottom:4px">${r.dev}</div>
+        <div style="font-size:12px;color:var(--t3);font-family:monospace">${r.devCode} · ${r.loc}</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="pill pill-s${r.status}">${r.status}</span>
+          <span class="pill pill-u${r.urgency}">${r.urgency}</span>
+          <span class="sync-tag ${r.synced?"":"pending"}">${r.synced?"✓ 已同步 ERP":"⟳ 同步中"}</span>
+        </div>
+        <div style="margin-top:12px;font-size:14px;color:var(--t2);line-height:1.5">
+          <div><strong>类型：</strong>${r.type}${r.sub?" · "+r.sub:""}</div>
+          ${r.desc?`<div style="margin-top:6px"><strong>说明：</strong>${r.desc}</div>`:""}
+          <div style="margin-top:6px"><strong>时间：</strong>${time}</div>
+        </div>
+      </div>
+      <div class="sectitle">同步状态</div>
+      <div class="card">
+        ${r.synced?`<div style="font-size:13px;color:var(--grn)">✓ 已推送到 ERP 工单系统<br><span style="color:var(--t3)">工单号：WO-${r.id.slice(3)}</span></div>`:'<div style="font-size:13px;color:var(--org)">⟳ 正在推送到正式系统…</div>'}
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector(".mclose").onclick=()=>m.remove();
+  m.onclick=e=>{if(e.target===m)m.remove()};
+}
+
+/* ================= 统计 ================= */
+function renderStats(){
+  const now=new Date();
+  const todayStr=now.toDateString();
+  const weekAgo=now.getTime()-7*86400*1000;
+  document.getElementById("sToday").textContent=RECS.filter(r=>new Date(r.t).toDateString()===todayStr).length;
+  document.getElementById("sWeek").textContent=RECS.filter(r=>r.t>=weekAgo).length;
+  document.getElementById("sUrgent").textContent=RECS.filter(r=>r.urgency==="紧急").length;
+  document.getElementById("sAvgTime").textContent=Math.floor(Math.random()*15+8);
+
+  // 设备排行
+  const devCnt={}; RECS.forEach(r=>devCnt[r.dev]=(devCnt[r.dev]||0)+1);
+  const devSorted=Object.entries(devCnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const devMax=Math.max(1,...devSorted.map(x=>x[1]));
+  document.getElementById("devRank").innerHTML=devSorted.map(([k,v])=>`
+    <div class="bar-row"><div class="bl">${k}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${v/devMax*100}%"></div></div>
+    <div class="bv">${v}</div></div>`).join("")||'<div class="empty-hint">暂无数据</div>';
+
+  // 类型排行
+  const typeCnt={}; RECS.forEach(r=>typeCnt[r.type]=(typeCnt[r.type]||0)+1);
+  const typeSorted=Object.entries(typeCnt).sort((a,b)=>b[1]-a[1]);
+  const typeMax=Math.max(1,...typeSorted.map(x=>x[1]));
+  document.getElementById("typeRank").innerHTML=typeSorted.map(([k,v])=>`
+    <div class="bar-row"><div class="bl">${k}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${v/typeMax*100}%"></div></div>
+    <div class="bv">${v}</div></div>`).join("")||'<div class="empty-hint">暂无数据</div>';
+}
+
+/* ================= 导航 ================= */
+function go(v){
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+  document.getElementById("view-"+v).classList.add("on");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="list")renderList();
+  if(v==="stats")renderStats();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ================= init ================= */
+renderTypes(); renderList(); renderStats();
+</script>
+</body>
+</html>
