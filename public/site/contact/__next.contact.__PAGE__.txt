@@ -1,0 +1,26 @@
+2:"$Sreact.fragment"
+3:"/site/_next/static/chunks/3m1ey3ae31zl2.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/site/_next/static/chunks/04huvdl56f7_w.js"
+b:I[86694,["$3","$a"],"default"]
+c:I[97367,["$3"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3"],"$12"]
+14:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"bg-paper py-20 sm:py-28 !pt-16 sm:!pt-24","children":["$","div",null,{"className":"mx-auto w-full max-w-[1180px] px-5 sm:px-8 ","children":["$","div",null,{"className":"grid gap-14 lg:grid-cols-[1fr_1fr]","children":[["$","div",null,{"children":[["$","div",null,{"className":"mb-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-brand","children":"预约演示"}],["$","h1",null,{"className":"text-[36px] font-bold leading-[1.15] tracking-tight sm:text-[48px]","children":"30 分钟，用你们自己的场景跑一遍"}],["$","p",null,{"className":"mt-5 max-w-[640px] text-[17px] leading-[1.75] text-ink-2 text-[17px]","children":"带上一张你现在最头疼的报表，或者一个每天都要人工做的动作。我们当场演示它怎么变成自动跑的流程，不放通用 PPT。"}],["$","div",null,{"className":"mt-12 space-y-6 border-t border-line pt-10","children":[["$","div","邮箱",{"className":"flex gap-6","children":[["$","div",null,{"className":"w-20 shrink-0 text-[14px] text-ink-3","children":"邮箱"}],["$","div",null,{"className":"text-[15px] font-medium","children":["$","span",null,{"className":"tbd","children":"[待填]"}]}]]}],["$","div","电话",{"className":"flex gap-6","children":[["$","div",null,{"className":"w-20 shrink-0 text-[14px] text-ink-3","children":"电话"}],["$","div",null,{"className":"text-[15px] font-medium","children":["$","span",null,{"className":"tbd","children":"[待填]"}]}]]}],["$","div","企业微信",{"className":"flex gap-6","children":[["$","div",null,{"className":"w-20 shrink-0 text-[14px] text-ink-3","children":"企业微信"}],["$","div",null,{"className":"text-[15px] font-medium","children":["$","span",null,{"className":"tbd","children":"[待填]"}]}]]}],["$","div","地址",{"className":"flex gap-6","children":[["$","div",null,{"className":"w-20 shrink-0 text-[14px] text-ink-3","children":"地址"}],["$","div",null,{"className":"text-[15px] font-medium","children":["$","span",null,{"className":"tbd","children":"[待填]"}]}]]}]]}]]}],["$","div",null,{"className":"rounded-2xl border border-line bg-paper-2 p-7 sm:p-9","children":["$","$Lb",null,{}]}]]}]}]}],[["$","script","script-0",{"src":"/site/_next/static/chunks/04huvdl56f7_w.js","async":true}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$8"}}]]
+1:[["children",{"s":"contact","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"预约演示 | ProMaterial 普材智能"}],["$","meta","1",{"name":"description","content":"带上一张最头疼的报表，30 分钟看明白它怎么自动跑。"}],["$","meta","2",{"property":"og:title","content":"预约演示 | ProMaterial 普材智能"}],["$","meta","3",{"property":"og:description","content":"带上一张最头疼的报表，30 分钟看明白它怎么自动跑。"}],["$","meta","4",{"property":"og:site_name","content":"ProMaterial 普材智能"}],["$","meta","5",{"property":"og:locale","content":"zh_CN"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"预约演示 | ProMaterial 普材智能"}],["$","meta","9",{"name":"twitter:description","content":"带上一张最头疼的报表，30 分钟看明白它怎么自动跑。"}],["$","link","10",{"rel":"icon","href":"/favicon-192.png"}],["$","$L14","11",{}]]}]}],null]}],null]}],"p":"$@15","v":null,"s":"$8"}},"u":"$@16","b":"I0QR4YRoaAqc-wZdS2_DD"}
+e:null
+16:true
+8:300
+8:C
+6:"$undefined"
+15:"$undefined"
+f:"$undefined"
