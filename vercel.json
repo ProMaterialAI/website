@@ -9,7 +9,15 @@
           "value": "mi.promaterial.ai"
         }
       ],
-      "destination": "/demo/index-cn"
+      "destination": "/demo/"
+    },
+    {
+      "source": "/bi-demo",
+      "destination": "/demo/"
+    },
+    {
+      "source": "/ims-demo",
+      "destination": "/demo/"
     },
     {
       "source": "/000kpi",
@@ -77,7 +85,7 @@
     },
     {
       "source": "/cn",
-      "destination": "/demo/index-cn"
+      "destination": "/demo/"
     },
     {
       "source": "/000kpi",

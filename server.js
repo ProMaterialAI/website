@@ -31,6 +31,19 @@ const mimeTypes = {
   ".xml": "application/xml; charset=utf-8",
 };
 
+const demoRoutes = new Set([
+  "/login",
+  "/cn",
+  "/bi-demo",
+  "/ims-demo",
+  "/global",
+  "/000kpi",
+  "/110marketingDataEye",
+  "/120marketingTrx",
+  "/130marketingInventory",
+  "/140marketingMaterials",
+]);
+
 const server = http.createServer(async (req, res) => {
   if (!req.url) {
     res.writeHead(400);
@@ -50,7 +63,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  serveStatic(url.pathname, res);
+  serveStatic(demoRoutes.has(url.pathname) ? "/demo/index.html" : url.pathname, res);
 });
 
 server.listen(port, host, () => {

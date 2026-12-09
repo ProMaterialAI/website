@@ -25,6 +25,10 @@ npm run dev
 # Open http://localhost:8000 in your browser
 ```
 
+The Mi demo is available at `/demo/`. After signing in, choose BI Demo or IMS Demo;
+the existing BI region and dashboard links remain available. The demo login is
+client-side and does not provide access control.
+
 ### Deployment
 
 This is a static site with no build process required. Deploy the `public/` directory to any static hosting provider.

@@ -392,6 +392,38 @@
     <p class="mt-6 text-xs text-gray-600">&copy; 2026 ProMaterial</p>
 </div>
 
+<!-- ======================== DEMO SELECTOR ======================== -->
+<div id="demoPage" class="hidden region-bg flex flex-col items-center justify-center px-4">
+    <div class="lang-switcher fixed top-5 right-5 z-10" aria-label="Language">
+        <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+        <div class="lang-divider"></div>
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+    </div>
+    <div class="mb-10 text-center">
+        <div class="mb-4 flex items-center justify-center gap-3">
+            <img src="/demo/ProMaterial黑白Logo.png" alt="ProMaterial" class="h-8 w-auto" style="filter: brightness(0) invert(1);">
+            <span class="text-white font-bold text-lg tracking-tight">ProMaterial</span>
+        </div>
+        <h1 class="text-2xl font-semibold text-white" data-i18n="selectDemo">Select a demo</h1>
+    </div>
+    <div class="region-options">
+        <button type="button" class="region-option" onclick="enterDemo('bi')">
+            <span class="region-icon"><i class="fa-solid fa-chart-bar"></i></span>
+            <span class="block text-lg font-semibold">BI Demo</span>
+            <span class="mt-1 block text-sm text-gray-500" data-i18n="biDescription">Business intelligence dashboards</span>
+        </button>
+        <button type="button" class="region-option" onclick="enterDemo('ims')">
+            <span class="region-icon"><i class="fa-solid fa-industry"></i></span>
+            <span class="block text-lg font-semibold">IMS Demo</span>
+            <span class="mt-1 block text-sm text-gray-500" data-i18n="imsDescription">Smart manufacturing solutions</span>
+        </button>
+    </div>
+    <div class="mt-8 flex items-center gap-4 text-xs text-gray-600">
+        <span><span data-i18n="signedInAs">Signed in as</span> <b id="demoUser"></b></span>
+        <button type="button" onclick="handleLogout()" class="hover:text-gray-400" data-i18n="logout">Logout</button>
+    </div>
+</div>
+
 <!-- ======================== REGION SELECTOR ======================== -->
 <div id="regionPage" class="hidden region-bg flex flex-col items-center justify-center px-4">
     <div class="lang-switcher fixed top-5 right-5 z-10" aria-label="Language">
@@ -419,9 +451,26 @@
         </button>
     </div>
     <div class="mt-8 flex items-center gap-4 text-xs text-gray-600">
+        <button type="button" onclick="showDemoSelection(document.getElementById('regionUser').textContent, true)" class="hover:text-gray-400" data-i18n="demos">Demos</button>
         <span><span data-i18n="signedInAs">Signed in as</span> <b id="regionUser"></b></span>
         <button type="button" onclick="handleLogout()" class="hover:text-gray-400" data-i18n="logout">Logout</button>
     </div>
+</div>
+
+<!-- ======================== IMS DEMO ======================== -->
+<div id="imsPage" class="hidden global-page">
+    <div class="global-toolbar">
+        <button type="button" onclick="showDemoSelection(document.getElementById('imsUser').textContent, true)">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-i18n="demos">Demos</span>
+        </button>
+        <strong>IMS Demo</strong>
+        <button type="button" onclick="handleLogout()">
+            <span id="imsUser"></span>
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+    </div>
+    <iframe id="imsFrame" class="global-report" title="IMS Demo"></iframe>
 </div>
 
 <!-- ======================== GLOBAL REPORT ======================== -->
@@ -512,6 +561,10 @@
             password: 'Password',
             passwordPlaceholder: 'Enter password',
             signIn: 'Sign In',
+            selectDemo: 'Select a demo',
+            biDescription: 'Business intelligence dashboards',
+            imsDescription: 'Smart manufacturing solutions',
+            demos: 'Demos',
             selectRegion: 'Select region',
             globalRegion: 'Global',
             globalDescription: 'Materials Operating Report',
@@ -531,6 +584,10 @@
             password: '密码',
             passwordPlaceholder: '请输入密码',
             signIn: '登录',
+            selectDemo: '选择演示',
+            biDescription: '商业智能仪表板',
+            imsDescription: '智慧制造数字化方案',
+            demos: '返回演示选择',
             selectRegion: '选择区域',
             globalRegion: '全球',
             globalDescription: '材料运营报告',
@@ -543,7 +600,14 @@
         }
     };
 
-    let currentLanguage = localStorage.getItem('demoLanguage') || 'zh';
+    const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+    let currentLanguage = requestedLanguage === 'zh' || requestedLanguage === 'en'
+        ? requestedLanguage
+        : localStorage.getItem('demoLanguage') || 'zh';
+    if (requestedLanguage === 'zh' || requestedLanguage === 'en') {
+        localStorage.setItem('demoLanguage', requestedLanguage);
+        window.history.replaceState(null, null, window.location.pathname);
+    }
 
     function applyShellLanguage() {
         const copy = SHELL_COPY[currentLanguage];
@@ -575,7 +639,7 @@
         
         // Reload current page to apply language
         const pageTitle = document.getElementById('pageTitle');
-        if (pageTitle && pageTitle.dataset.route) {
+        if (pageTitle && pageTitle.dataset.route && !document.getElementById('dashboardPage').classList.contains('hidden')) {
             navigateTo(pageTitle.dataset.route);
         }
     }
@@ -683,9 +747,43 @@
     }
 
     function hideAuthenticatedPages() {
+        document.getElementById('demoPage').classList.add('hidden');
         document.getElementById('regionPage').classList.add('hidden');
         document.getElementById('globalPage').classList.add('hidden');
         document.getElementById('dashboardPage').classList.add('hidden');
+        document.getElementById('imsPage').classList.add('hidden');
+    }
+
+    function showDemoSelection(username, updateHistory = false) {
+        currentLanguage = localStorage.getItem('demoLanguage') || currentLanguage;
+        document.getElementById('loginPage').classList.add('hidden');
+        hideAuthenticatedPages();
+        applyShellLanguage();
+        document.getElementById('demoUser').textContent = username;
+        document.getElementById('demoPage').classList.remove('hidden');
+        if (updateHistory) window.history.pushState(null, null, regionHomePath());
+    }
+
+    function enterDemo(demo) {
+        const username = sessionStorage.getItem('demo_user');
+        if (!username || !USERS[username]) return;
+
+        if (demo === 'bi') {
+            window.history.pushState(null, null, '/bi-demo');
+            showRegionSelection(username);
+        } else if (demo === 'ims') {
+            window.history.pushState(null, null, '/ims-demo');
+            showImsDemo(username);
+        }
+    }
+
+    function showImsDemo(username) {
+        document.getElementById('loginPage').classList.add('hidden');
+        hideAuthenticatedPages();
+        applyShellLanguage();
+        document.getElementById('imsUser').textContent = username;
+        document.getElementById('imsFrame').src = `/demo/ims-demo/index.html?lang=${currentLanguage}`;
+        document.getElementById('imsPage').classList.remove('hidden');
     }
 
     function showRegionSelection(username, updateHistory = false) {
@@ -694,7 +792,7 @@
         applyShellLanguage();
         document.getElementById('regionUser').textContent = username;
         document.getElementById('regionPage').classList.remove('hidden');
-        if (updateHistory) window.history.pushState(null, null, regionHomePath());
+        if (updateHistory) window.history.pushState(null, null, '/bi-demo');
     }
 
     function showGlobalReport(username) {
@@ -726,8 +824,12 @@
             showGlobalReport(username);
         } else if (ROUTES[path]) {
             showDashboard(username);
-        } else {
+        } else if (path === 'bi-demo') {
             showRegionSelection(username);
+        } else if (path === 'ims-demo') {
+            showImsDemo(username);
+        } else {
+            showDemoSelection(username);
         }
     }
 
@@ -867,8 +969,7 @@
 
     function showDashboard(username) {
         document.getElementById('loginPage').classList.add('hidden');
-        document.getElementById('regionPage').classList.add('hidden');
-        document.getElementById('globalPage').classList.add('hidden');
+        hideAuthenticatedPages();
         document.getElementById('dashboardPage').classList.remove('hidden');
         document.getElementById('sidebarUser').textContent = username;
         
