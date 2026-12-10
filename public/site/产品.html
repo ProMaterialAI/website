@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四个产品 · 珀码科技 ProMaterial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 四个产品 = 四章，从上往下读完，不切换、不换内容，所以菜单不会跳。
+   每个面板顺序固定：典型用户 → 真实场景 → 核心能力 → 包含工具 → 典型链路 → 客户案例（前后对比）→ 订阅与价格。
+   demo 滚到眼前才开始动。 */
+:root{color-scheme:dark;--bg:#0b1020;--p1:#10182b;--p2:#151f36;--p3:#1a2540;--ln:#243150;--ink:#F2F6FC;--mu:#A9B8D0;--dim:#7d8db0;--ac:#1fecce;--blue:#0D85DD;--ok:#34D399;--warn:#FF9F43;--f:Manrope,"Noto Sans SC",system-ui,sans-serif;--num:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:104px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[data-l=en] .zh{display:none!important}html:not([data-l=en]) .en{display:none!important}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+h3{margin:0;font-size:19px;font-weight:700}
+.k{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.12em;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.k::before{content:"";width:16px;height:1px;background:var(--c,var(--ac))}
+.lede{color:var(--mu);font-size:17px;max-width:760px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--f);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.b1{background:var(--ac);color:#06221F}.b1:hover{background:#6ff3de}.b1:disabled{opacity:.6;cursor:default}
+.b2{border-color:var(--ln);color:var(--ink);background:transparent}.b2:hover{border-color:var(--blue)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.light{--bg:#EEF1F5;--p1:#FFFFFF;--p2:#E4E9F0;--p3:#F4F6FA;--ln:#D3DAE5;--ink:#0b1020;--mu:#4F5B73;--dim:#6B7793;--ac:#0D85DD;background:var(--bg);color:var(--ink)}
+html[data-l=en] h1,html[data-l=en] h2,html[data-l=en] h3,html[data-l=en] h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+.tbd{color:var(--warn);font-family:var(--num);font-size:.94em;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[data-c=flow]{--c:#1fecce}[data-c=bi]{--c:#0D85DD}[data-c=voice]{--c:#34D399}[data-c=mkt]{--c:#FF9F43}
+
+nav.top{position:sticky;top:0;z-index:40;height:0;overflow:visible;padding:12px max(calc(5vw - 16px),8px) 0;background:none}
+nav.top .wrap{max-width:1272px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;flex-wrap:wrap;border-radius:999px;
+background:rgba(84,88,100,.42);backdrop-filter:blur(26px) saturate(180%) brightness(1.15);-webkit-backdrop-filter:blur(26px) saturate(180%) brightness(1.15);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25),0 14px 36px rgba(0,0,0,.38)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#F2F4F8;text-decoration:none}
+.lg{width:38px;height:38px;border-radius:12px;background:rgba(244,246,250,.92);display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(0,0,0,.25)}.lg img{display:block;width:26px;height:auto}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:rgba(242,244,248,.78);text-decoration:none;font-size:14px;padding:9px 16px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.16)}
+.lang{display:flex;border-radius:999px;padding:4px;background:rgba(0,0,0,.22)}
+.lang button{background:none;border:0;color:rgba(242,244,248,.7);font:600 13px var(--f);min-height:34px;min-width:44px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:rgba(255,255,255,.18);color:#fff}
+.navcta{min-height:36px;padding:0 16px;font-size:14px}
+@media(max-width:980px){.links{display:none}.lang{margin-left:auto}}
+
+.hero{padding-top:clamp(112px,12vw,152px);padding-bottom:clamp(30px,3vw,46px);position:relative}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 420px at 74% 4%,rgba(31,236,206,.10),transparent 70%),radial-gradient(700px 400px at 4% 0,rgba(13,133,221,.12),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(33px,4.8vw,60px);line-height:1.09;letter-spacing:-.03em;margin:0;font-weight:700;max-width:17em;text-wrap:balance}
+.sub{color:var(--ac);font-size:clamp(16px,1.8vw,21px);font-weight:500;margin:18px 0 0;letter-spacing:.04em}
+.chainfig{margin:38px 0 0;background:var(--p1);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.chainfig svg{display:block;width:100%;height:auto}
+.dash{animation:dash 1.1s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+.pulse{animation:pul 2.4s ease-in-out infinite}@keyframes pul{0%,100%{opacity:.4}50%{opacity:1}}
+.belt{animation:belt 3s linear infinite}@keyframes belt{to{transform:translateX(60px)}}
+
+/* 四选一的 tab。选中的那张用产品色描边 + 一个尖角指进下面的面板，
+   面板顶边也是同一个颜色，所以「我点的是哪一个、下面这一块是谁」一眼能对上。 */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px;position:relative;z-index:3}
+.tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;
+ font:inherit;color:inherit;background:#0c1426;border:1px solid var(--ln);border-radius:16px;padding:15px 17px 14px;
+ transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.tab:hover{transform:translateY(-3px);border-color:var(--c);background:var(--p1);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.tab .no{font-family:var(--num);font-size:11.5px;color:var(--dim);letter-spacing:.12em}
+.tab .nm{font-size:17px;font-weight:700;margin:8px 0 6px;display:flex;align-items:center;gap:9px;color:var(--mu)}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;opacity:.5;transition:opacity .18s,box-shadow .18s}
+.tab .ln{margin:0;color:var(--dim);font-size:12.5px;line-height:1.55}
+.tab .tl{margin-top:11px;margin-bottom:13px;padding-top:11px;border-top:1px dashed var(--ln);color:var(--dim);font-size:11.5px;line-height:1.65;width:100%}
+.tab .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;
+ padding:5px 13px;font-size:12px;font-weight:600;color:var(--dim);transition:border-color .18s,color .18s,background .18s}
+.tab:hover .nm{color:var(--ink)}.tab:hover .dot{opacity:1}
+.tab:hover .go{border-color:var(--c);color:var(--c)}
+.tab[aria-selected=true]{background:var(--p1);border-color:var(--c);transform:none;box-shadow:0 0 22px -6px var(--c)}
+.tab[aria-selected=true] .no,.tab[aria-selected=true] .ln{color:var(--mu)}
+.tab[aria-selected=true] .nm{color:var(--ink)}
+.tab[aria-selected=true] .dot{opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.07)}
+.tab[aria-selected=true] .tl{color:var(--mu);border-top-color:var(--c);border-top-style:solid}
+.tab[aria-selected=true] .go{background:var(--c);border-color:var(--c);color:#06161f}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);
+ width:0;height:0;border:11px solid transparent;border-top-color:var(--c)}
+@media(max-width:1000px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tabs{grid-template-columns:minmax(0,1fr)}.tab[aria-selected=true]::after{display:none}}
+
+/* 面板：顶边就是那个产品的颜色，和上面选中的 tab 是同一块 */
+.panel{position:relative;background:var(--p1);border:1px solid var(--ln);border-top:2px solid var(--c);
+ border-radius:5px 5px 20px 20px;margin-top:14px;overflow:hidden}
+.phead{position:relative;padding:24px 28px 26px;border-bottom:1px solid var(--ln)}
+.phead::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.07;pointer-events:none}
+.phead>*{position:relative}
+.ptop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pnow{display:inline-flex;align-items:center;gap:7px;background:var(--c);color:#06161f;border-radius:999px;
+ padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.ptop .meta{margin-left:auto;color:var(--dim);font-size:12.5px;font-family:var(--num)}
+.phead h2{margin:16px 0 0;font-size:clamp(25px,2.8vw,38px)}
+.pbody{padding:4px 28px 34px}
+@media(max-width:620px){.phead{padding:20px 18px 22px}.pbody{padding:4px 18px 28px}}
+
+.hook{color:var(--mu);font-size:clamp(16px,1.6vw,19px);line-height:1.6;font-weight:400;max-width:820px;margin:14px 0 0;text-wrap:balance}
+
+.step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;margin-top:40px}
+.step>.sn{font-family:var(--num);font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;opacity:.9}
+.step>.sc{min-width:0}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}.step>.sn{display:none}}
+
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--c);border-radius:16px;padding:22px 24px}
+.who .av{width:62px;height:62px;border-radius:18px;background:var(--p2);border:1px solid var(--ln);display:grid;place-items:center;flex:none}
+.who .av svg{width:32px;height:32px;stroke:var(--c);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.who b{display:block;font-size:18px}
+.who .rl{color:var(--dim);font-size:12.5px;margin-bottom:5px;display:block}
+.who p{margin:6px 0 0;color:var(--mu);font-size:14.5px;line-height:1.7}
+
+.moment{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+@media(max-width:1040px){.moment{grid-template-columns:minmax(0,1fr)}}
+.story{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:24px 26px}
+.story .time{font-family:var(--num);font-size:12.5px;color:var(--c);letter-spacing:.06em}
+.story p{margin:12px 0 0;color:var(--mu);font-size:15px;line-height:1.85}
+.story p.hi{color:var(--ink)}
+.story .then{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln);font-size:14.5px;color:var(--ink);line-height:1.8}
+
+.screen{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:412px}
+.sbar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--ln);background:var(--p2)}
+.sbar i{width:9px;height:9px;border-radius:50%;background:#2d3a58;display:block}
+.sbar .t{margin-left:6px;font-size:12.5px;color:var(--mu);font-weight:600}
+.sbar .live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim)}
+.sbar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);animation:pul 1.6s ease-in-out infinite}
+.sbody{flex:1;padding:18px;position:relative}
+.sfoot{border-top:1px solid var(--ln);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sfoot .nt{color:var(--dim);font-size:12px;margin:0;margin-right:auto}
+.replay{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--p2);color:var(--mu);border-radius:999px;min-height:32px;padding:0 14px;font:600 12.5px/1 var(--f);cursor:pointer}
+.replay:hover{color:var(--ink);border-color:var(--c)}
+
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.kpi .lb{font-size:11px;color:var(--dim)}
+.kpi .v{font-family:var(--num);font-size:22px;line-height:1.1;margin-top:5px;font-weight:700}
+.kpi .u{font-size:11px;color:var(--dim);margin-left:4px;font-weight:400}
+.kpi.w .v{color:var(--warn)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:112px;margin-top:16px}
+.bars div{flex:1;background:linear-gradient(to top,#0D85DD,#5bb8f5);border-radius:5px 5px 0 0;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.axis{display:flex;gap:10px;margin-top:7px;color:var(--dim);font-size:10.5px}.axis span{flex:1;text-align:center}
+.toast{display:flex;align-items:center;gap:10px;background:#0d1f26;border:1px solid var(--ac);border-radius:12px;padding:11px 15px;font-size:13px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;margin-top:14px}
+.toast.on{opacity:1;transform:none}
+.toast.w{background:#2a1c0c;border-color:var(--warn)}
+.toast b{color:var(--ink)}
+.vwave{display:flex;align-items:center;justify-content:center;gap:4px;height:54px}
+.vwave i{width:4px;border-radius:2px;background:var(--ok);height:8px;display:block}
+.vwave.on i{animation:wv .9s ease-in-out infinite}
+.vwave i:nth-child(2n){animation-delay:-.2s}.vwave i:nth-child(3n){animation-delay:-.45s}.vwave i:nth-child(5n){animation-delay:-.7s}
+@keyframes wv{0%,100%{height:8px}50%{height:36px}}
+.vtxt{margin:12px 0 0;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:13px 15px;font-size:15px;min-height:50px;line-height:1.6}
+.vtxt .cur{display:inline-block;width:2px;height:16px;background:var(--ok);vertical-align:-3px;animation:pul .9s steps(1) infinite}
+.vchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.vchips span{background:var(--p3);border:1px solid var(--ln);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--mu);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.vchips span.on{opacity:1;transform:none;border-color:var(--ok);color:var(--ink)}
+.ticket{margin-top:12px;background:#0d1f26;border:1px solid var(--ok);border-radius:12px;padding:13px 15px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.ticket.on{opacity:1;transform:none}
+.ticket .r{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mu);padding:3px 0}
+.ticket .r b{color:var(--ink);font-family:var(--num);font-weight:600}
+.mchart svg{display:block;width:100%;height:auto}
+.mline{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s linear}.mline.on{stroke-dashoffset:0}
+.mdot{opacity:0;transition:opacity .4s}.mdot.on{opacity:1}
+.mcost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.mcost div{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 13px}
+.mcost .lb{font-size:11px;color:var(--dim)}.mcost .v{font-family:var(--num);font-size:18px;margin-top:4px;font-weight:700}
+.wfn{display:flex;flex-wrap:wrap;gap:8px}
+.wfn .n{flex:1 1 126px;background:var(--p2);border:1px solid var(--ln);border-left:3px solid var(--ln);border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--mu);transition:border-color .25s,background .25s,color .25s;position:relative}
+.wfn .n b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.wfn .n.on{border-left-color:var(--c);background:#0d1f26;color:var(--ink);box-shadow:0 0 0 3px rgba(31,236,206,.1)}
+.wfn .n.done{border-left-color:var(--ok)}
+.wfn .n.done::after{content:"✓";position:absolute;top:-7px;right:-6px;width:17px;height:17px;border-radius:50%;background:var(--ok);color:#05261b;font-size:10px;font-weight:800;display:grid;place-items:center}
+.wflog{margin-top:12px;background:#080d1a;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;height:126px;overflow:auto;font-size:12.5px;line-height:1.85;color:var(--mu)}
+.wflog b{color:var(--ac);font-weight:500}.wflog i{color:var(--warn);font-style:normal}
+@media(max-width:600px){.kpis,.mcost{grid-template-columns:minmax(0,1fr)}}
+
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cap{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.cap b{display:block;font-size:15px;margin-bottom:5px}
+.cap p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.65}
+@media(max-width:760px){.caps{grid-template-columns:minmax(0,1fr)}}
+
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tgrid div{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:13px 15px}
+.tgrid b{display:block;font-size:13.5px;margin-bottom:4px}
+.tgrid p{margin:0;color:var(--mu);font-size:12.5px;line-height:1.5}
+@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+
+.route{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:18px 20px}
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rhead h3{font-size:16px}
+.rsteps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rst{background:var(--p2);border:1px solid var(--ln);border-radius:999px;padding:8px 15px;font-size:13.5px;color:var(--mu);transition:border-color .25s,background .25s,color .25s}
+.rst.on{border-color:var(--c);background:#0d1f26;color:var(--ink)}
+.rst.done{border-color:var(--ok);color:var(--ink)}
+.rar{color:var(--ln);font-size:12px}
+
+.case{background:var(--p1);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.ctop{padding:26px 28px;border-bottom:1px solid var(--ln)}
+.ctop .who2{color:var(--dim);font-size:13px}
+.ctop h3{margin:10px 0 14px;font-size:clamp(20px,2.2vw,28px);line-height:1.35}
+.ctop blockquote{margin:0;color:var(--mu);font-size:15px;line-height:1.75;border-left:2px solid var(--c);padding-left:16px}
+.ctop .sg{color:var(--dim);font-size:12.5px;margin-top:10px}
+.cfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ln)}
+.cfacts div{padding:16px 28px;border-right:1px solid var(--ln)}
+.cfacts div:last-child{border-right:0}
+.cfacts .lb{font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.cfacts .vv{font-size:14.5px;margin-top:5px}
+@media(max-width:800px){.cfacts{grid-template-columns:minmax(0,1fr)}.cfacts div{border-right:0;border-bottom:1px solid var(--ln)}}
+.cbody{padding:26px 28px}
+.cbg{color:var(--mu);font-size:14.5px;line-height:1.85;margin:0 0 26px;max-width:880px}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pain{background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:18px 20px}
+.pain .no{font-family:var(--num);font-size:12px;color:var(--warn)}
+.pain b{display:block;font-size:15px;margin:8px 0 6px}
+.pain p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.65}
+@media(max-width:860px){.pains{grid-template-columns:minmax(0,1fr)}}
+.did{list-style:none;margin:0;padding:0;counter-reset:d}
+.did li{counter-increment:d;position:relative;padding:11px 0 11px 44px;border-bottom:1px solid var(--ln);color:var(--mu);font-size:14.5px;line-height:1.7}
+.did li:last-child{border-bottom:0}
+.did li::before{content:counter(d);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:8px;background:var(--p2);border:1px solid var(--ln);color:var(--c);font:700 12px/1 var(--num);display:grid;place-items:center}
+.ctab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.ctab th{text-align:left;color:var(--dim);font-size:12px;font-weight:700;letter-spacing:.08em;padding:0 16px 10px 0;border-bottom:1px solid var(--ln)}
+.ctab th:nth-child(2),.ctab th:nth-child(3),.ctab td:nth-child(2),.ctab td:nth-child(3){text-align:right;width:23%}
+.ctab td{padding:13px 16px 13px 0;border-bottom:1px solid var(--ln);color:var(--mu)}
+.ctab tr:last-child td{border-bottom:0}
+.ctab td:first-child{color:var(--ink)}
+.ctab td:nth-child(2){color:var(--dim);font-family:var(--num)}
+.ctab td:nth-child(3){color:var(--c);font-family:var(--num);font-weight:600}
+
+.pz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px}
+.pz>div{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:20px 22px}
+.pz .lb{color:var(--dim);font-size:12px;letter-spacing:.08em;font-weight:700}
+.pz .price b{font-family:var(--num);font-size:24px;font-weight:700;display:inline-block;margin-top:10px}
+.pz .price span{color:var(--mu);font-size:14px}
+.pz .price em{font-style:normal;display:block;color:var(--dim);font-size:12.5px;margin-top:8px}
+.pz ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pz li{font-size:13.5px;color:var(--mu);padding-left:20px;position:relative}
+.pz .inc li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-size:12px}
+.pz .exc li::before{content:"—";position:absolute;left:0;color:var(--dim)}
+@media(max-width:980px){.pz{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--ln);padding:30px max(5vw,16px);color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:var(--mu);text-decoration:none;margin-left:18px}footer a:hover{color:var(--ac)}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="logo" href="珀码科技官网.html#top"><span class="lg"><img src="logo.png" alt="" width="26" height="24"></span><span class="zh">珀码科技</span><span class="en">ProMaterial.ai</span></a>
+  <div class="links">
+    <a href="珀码科技官网.html#modules"><span class="zh">业务主线</span><span class="en">Operations</span></a>
+    <a href="珀码科技官网.html#foundation"><span class="zh">数据底座</span><span class="en">Data</span></a>
+    <a href="产品.html" aria-current="page"><span class="zh">产品</span><span class="en">Products</span></a>
+    <a href="珀码科技官网.html#tools"><span class="zh">工具</span><span class="en">Tools</span></a>
+    <a href="珀码科技官网.html#pricing"><span class="zh">价格</span><span class="en">Pricing</span></a>
+    <a href="珀码科技官网.html#faq"><span class="zh">问答</span><span class="en">FAQ</span></a>
+    <a class="btn b1 navcta" href="珀码科技官网.html#demo"><span class="zh">预约演示</span><span class="en">Book a demo</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="zh" aria-pressed="true">中文</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <h1><span class="zh">四个产品，一套数据底座</span><span class="en">Four products on one data foundation</span></h1>
+  <p class="sub"><span class="zh">工业企业的数据智能平台 · 从取数、分析到自动执行</span><span class="en">The data intelligence platform for manufacturers · from retrieval to execution</span></p>
+  <p class="lede"><span class="zh">以工作流引擎为中枢，向外延伸出 BI 报表、语音 AI、数据行情三个出口。ERP、MES、设备与行情数据汇入后，由确定性流程完成清洗、分析与回写，形成报表、预警和可执行的业务动作；指标越界、行情异动与单据变更又可反向触发流程，闭环运行。四个产品独立定价、独立订阅，既可单独上线，也可组合成完整链路。</span><span class="en">A workflow engine sits at the centre, with BI reporting, voice AI and market data as its three outputs. Data from ERP, MES, equipment and market feeds is cleaned, analysed and written back by deterministic flows, producing reports, alerts and executable actions — and a breached threshold, a price move or a document change can trigger those flows in return. Each product is priced and subscribed separately, deployable on its own or as one chain.</span></p>
+
+  <figure class="chainfig" role="img" aria-label="数据源汇入工作流引擎，输出到 BI、语音与行情，异常反向触发流程">
+    <svg viewBox="0 0 1200 352" aria-hidden="true">
+      <defs>
+        <pattern id="dt" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1d2a45"/></pattern>
+        <linearGradient id="gm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D85DD"/><stop offset="1" stop-color="#1fecce"/></linearGradient>
+      </defs>
+      <rect width="1200" height="352" fill="url(#dt)"/>
+      <text x="52" y="38" font-size="12" font-weight="700" fill="#7d8db0" letter-spacing="2">DATA SOURCES</text>
+      <g font-size="13" fill="#A9B8D0" font-family="Manrope,sans-serif">
+        <rect x="48" y="54" width="146" height="34" rx="9" fill="#151f36" stroke="#243150"/><text x="66" y="76">ERP</text>
+        <rect x="48" y="96" width="146" height="34" rx="9" fill="#151f36" stroke="#243150"/><text x="66" y="118">MES</text>
+        <rect x="48" y="138" width="146" height="34" rx="9" fill="#151f36" stroke="#243150"/><text x="66" y="160">Excel / CSV</text>
+        <rect x="48" y="180" width="146" height="34" rx="9" fill="#151f36" stroke="#243150"/><text x="66" y="202" class="zh">数据库</text><text x="66" y="202" class="en">Databases</text>
+        <rect x="48" y="222" width="146" height="34" rx="9" fill="#151f36" stroke="#243150"/><text x="66" y="244" class="zh">第三方 API</text><text x="66" y="244" class="en">Third-party APIs</text>
+        <rect x="48" y="264" width="146" height="34" rx="9" fill="#151f36" stroke="#243150"/><text x="66" y="286" class="zh">设备 / MQTT</text><text x="66" y="286" class="en">Equipment / MQTT</text>
+      </g>
+      <g stroke="url(#gm)" stroke-width="1.6" fill="none" stroke-dasharray="6 8" class="dash">
+        <path d="M194 71h108c16 0 24 10 24 24v44"/><path d="M194 113h108c12 0 18 7 18 18v8"/>
+        <path d="M194 155h126c8 0 14 5 14 12v-2"/><path d="M194 197h126c8 0 14-5 14-12v2"/>
+        <path d="M194 239h108c12 0 18-7 18-18v-8"/><path d="M194 281h108c16 0 24-10 24-24v-44"/>
+      </g>
+      <g>
+        <rect x="344" y="118" width="256" height="112" rx="18" fill="#0d1f26" stroke="#1fecce"/>
+        <text x="370" y="154" font-size="17" font-weight="700" fill="#F2F6FC" font-family="Manrope,sans-serif" class="zh">工作流引擎 + Agent</text><text x="370" y="154" font-size="17" font-weight="700" fill="#F2F6FC" font-family="Manrope,sans-serif" class="en">Workflow engine + Agent</text>
+        <text x="370" y="177" font-size="12.5" fill="#A9B8D0" font-family="Manrope,sans-serif" class="zh">确定性执行，Agent 只负责生成</text><text x="370" y="177" font-size="12.5" fill="#A9B8D0" font-family="Manrope,sans-serif" class="en">Deterministic · the Agent only drafts</text>
+        <g class="belt">
+          <rect x="370" y="196" width="24" height="8" rx="2" fill="#1fecce" opacity=".9"/>
+          <rect x="404" y="196" width="24" height="8" rx="2" fill="#1fecce" opacity=".55"/>
+          <rect x="438" y="196" width="24" height="8" rx="2" fill="#1fecce" opacity=".28"/>
+        </g>
+        <rect x="370" y="214" width="204" height="2" fill="#243150"/>
+      </g>
+      <g stroke="url(#gm)" stroke-width="1.6" fill="none" stroke-dasharray="6 8" class="dash">
+        <path d="M600 152h92c16 0 24-9 24-23V98h62"/><path d="M600 174h178"/>
+        <path d="M600 196h92c16 0 24 9 24 23v31h62"/>
+      </g>
+      <text x="784" y="38" font-size="12" font-weight="700" fill="#7d8db0" letter-spacing="2">THREE OUTPUTS</text>
+      <g font-family="Manrope,sans-serif">
+        <rect x="778" y="60" width="228" height="76" rx="14" fill="#151f36" stroke="#243150"/>
+        <text x="800" y="90" font-size="15" font-weight="700" fill="#F2F6FC" class="zh">BI 报表</text><text x="800" y="90" font-size="15" font-weight="700" fill="#F2F6FC" class="en">BI reporting</text>
+        <text x="800" y="113" font-size="12" fill="#A9B8D0" class="zh">经营看板 · 定时推送 · 异常回触发</text><text x="800" y="113" font-size="12" fill="#A9B8D0" class="en">Dashboards · scheduled · callbacks</text>
+        <g transform="translate(952 66)"><rect x="0" y="4" width="7" height="30" rx="2" fill="#0D85DD"/><rect x="12" y="12" width="7" height="22" rx="2" fill="#0D85DD" opacity=".65"/><rect x="24" y="0" width="7" height="34" rx="2" fill="#0D85DD" opacity=".4"/></g>
+        <rect x="778" y="146" width="228" height="76" rx="14" fill="#151f36" stroke="#243150"/>
+        <text x="800" y="176" font-size="15" font-weight="700" fill="#F2F6FC" class="zh">语音 AI</text><text x="800" y="176" font-size="15" font-weight="700" fill="#F2F6FC" class="en">Voice AI</text>
+        <text x="800" y="199" font-size="12" fill="#A9B8D0" class="zh">语音查数 · 语音录入 · 语音播报</text><text x="800" y="199" font-size="12" fill="#A9B8D0" class="en">Ask · capture · spoken alerts</text>
+        <g transform="translate(956 154)" class="pulse"><rect x="0" y="6" width="4" height="12" rx="2" fill="#34D399"/><rect x="8" y="0" width="4" height="24" rx="2" fill="#34D399"/><rect x="16" y="4" width="4" height="16" rx="2" fill="#34D399"/><rect x="24" y="9" width="4" height="6" rx="2" fill="#34D399"/></g>
+        <rect x="778" y="232" width="228" height="76" rx="14" fill="#151f36" stroke="#243150"/>
+        <text x="800" y="262" font-size="15" font-weight="700" fill="#F2F6FC" class="zh">数据行情</text><text x="800" y="262" font-size="15" font-weight="700" fill="#F2F6FC" class="en">Market data</text>
+        <text x="800" y="285" font-size="12" fill="#A9B8D0" class="zh">实时行情 · 涨跌预警 · 成本测算</text><text x="800" y="285" font-size="12" fill="#A9B8D0" class="en">Prices · alerts · cost impact</text>
+        <path d="M950 270l14-16 12 9 16-23" stroke="#FF9F43" stroke-width="2" fill="none" class="pulse"/>
+      </g>
+      <path d="M1006 300c58 0 68 34 68 34H326c-20 0-30-13-30-29v-63" stroke="#FF9F43" stroke-width="1.4" fill="none" stroke-dasharray="4 7" opacity=".75"/>
+      <text x="400" y="318" font-size="12" fill="#FF9F43" font-family="Manrope,sans-serif" class="zh">反向闭环：BI 指标越界、行情涨跌、ERP 单据状态变更，都能回头触发工作流</text><text x="400" y="318" font-size="12" fill="#FF9F43" font-family="Manrope,sans-serif" class="en">Closed loop: a breached KPI, a price move or an ERP document change can trigger a flow in return</text>
+    </svg>
+  </figure>
+
+</div></header>
+
+<section class="band" id="pick" style="padding-top:clamp(26px,3vw,40px)"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="产品"></div>
+  <div id="chapters"></div>
+</div></section>
+
+<section class="band light" id="demo"><div class="wrap">
+  <h2><span class="zh">30 分钟，用贵司的数据跑一遍</span><span class="en">Thirty minutes, on your own data</span></h2>
+  <p class="lede"><span class="zh">提供一张现行报表，或一个每天都要人工重复的动作，我们在演示中将其转换为可自动运行的流程，并说明对接方式与上线周期。</span><span class="en">Bring one current report, or one action a person repeats daily. In the session we turn it into a running flow and set out the integration path and go-live timeline.</span></p>
+  <div class="cta"><a class="btn b1" href="珀码科技官网.html#demo"><span class="zh">预约 30 分钟演示</span><span class="en">Book a 30-minute demo</span> →</a><a class="btn b2" href="珀码科技官网.html#tools"><span class="zh">看全部 21 个工具</span><span class="en">All 21 tools</span></a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 <span class="zh">珀码科技</span><span class="en">ProMaterial</span> · promaterial.ai · <span class="tbd">[待填：备案号]</span></span>
+  <span><a href="珀码科技官网.html#top"><span class="zh">首页</span><span class="en">Home</span></a><a href="产品.html"><span class="zh">产品</span><span class="en">Products</span></a><a href="珀码科技官网.html#pricing"><span class="zh">价格</span><span class="en">Pricing</span></a></span>
+</div></footer>
+
+<script>
+(function(){
+var L=document.documentElement.dataset.l==='en'?'en':'zh';
+function T(z,e){return L==='en'?e:z}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function t2(o){return esc(o[L])}
+
+var AV={
+ it:'<path d="M4 5h16v11H4zM9 20h6M12 16v4"/><path d="M8 9l2 2-2 2M13 13h3"/>',
+ cfo:'<path d="M12 3v18M8 7h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/>',
+ eng:'<path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7M7 16h10"/>',
+ buy:'<path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>'
+};
+
+/* ===== 四章。文案来自 ProMaterial 官网的产品页 / 案例页 / 解决方案页，数字一律保留 [待填] ===== */
+var CH=[
+{
+ id:'flow',no:'01',c:'flow',av:'it',hub:1,
+ n:{zh:'工作流 / Agent',en:'Workflow / Agent'},
+ meta:{zh:'7 个工具 · 平台中枢',en:'7 tools · the hub'},
+ tocline:{zh:'业务部门自己搭建流程，无需排期开发',en:'Business teams build their own flows, with no development queue'},
+ tocwho:{zh:'IT 负责人',en:'Head of IT'},
+ hook:{zh:'另外三个产品负责发现问题，工作流负责把问题处理掉。三个客户案例里，它都在后台运行。',
+       en:'The other three products surface the problem; Workflow resolves it. It runs behind all three customer cases.'},
+ who:{role:{zh:'IT 负责人',en:'Head of IT'},
+      name:{zh:'业务需求长期积压在开发排期里',en:'Business requests pile up in the development queue'},
+      d:{zh:'业务部门每周都来提需求：这张表能不能自动发、这个单能不能自动建。每一条都不难，但加起来就是一个永远排不完的队，真正要紧的系统升级反而一直往后推。',
+         en:'Every week another request arrives: can this report send itself, can this document be created automatically. None is hard, but together they are a queue that never clears, while the upgrades that matter keep slipping.'}},
+ story:{time:{zh:'周一 09:20 · 采购部又来了一条需求',en:'Monday 09:20 · another request from procurement'},
+   ps:[{zh:'「库存低于安全线的时候，能不能自动起一张采购申请？」—— 这句话放在以前，意味着排期、写代码、测试、上线，两周起步。',en:'&#34;When stock drops below the safety line, can a requisition be drafted automatically?&#34; In the old world that meant scheduling, coding, testing and release — two weeks at best.'},
+       {zh:'现在采购自己打开画布，把这句话说给 Agent。Agent 反问了四个问题：多久查一次、查哪些物料、低于多少算低、建好之后通知谁。',en:'Now procurement opens the canvas and says it to the Agent, which asks four questions back: how often to check, which materials, what counts as low, and who to notify.',hi:1}],
+   then:{zh:'生成的是草稿，不是上线。模拟试跑拿样本数据跑一遍，确认页列明「将在 ERP 创建采购申请」这一项写操作，人点头之后才发布。IT 这边做的只有一件事：审这一版。',en:'What comes out is a draft, not a release. A dry run on sample data, a confirmation page listing the one write — create a requisition in ERP — and only then does a human publish. IT did one thing: review that version.'}},
+ caps:[
+  {t:{zh:'可视化编排',en:'Visual orchestration'},d:{zh:'触发器、节点、分支、循环、重试、幂等、人工任务。每个版本不可变，改出新版本，运行中的实例跑旧版本，可一键回滚。',en:'Triggers, nodes, branches, loops, retries, idempotency, human tasks. Versions are immutable; running instances stay on the old one; rollback is one click.'}},
+  {t:{zh:'Agent 一句话生成',en:'Agent drafts from a sentence'},d:{zh:'说清楚要什么，Agent 先追问缺的（触发时机、数据范围、阈值、通知对象），再基于连接器目录和数据字典生成流程草稿。',en:'Say what you want; the Agent asks for what is missing — trigger, scope, thresholds, recipients — then drafts against the connector catalogue and data dictionary.'}},
+  {t:{zh:'生成 ≠ 发布',en:'Drafting is not publishing'},d:{zh:'生成的流程必须经过静态校验、样本数据试跑，并在确认页列明所有写操作，人工点头后才能发布。凭证永远不进入模型上下文。',en:'A draft must pass static checks and a sample dry run, and the confirmation page lists every write before a human approves. Credentials never enter a model context.'}},
+  {t:{zh:'连接器体系',en:'Connector system'},d:{zh:'ERP、BI、MySQL/PostgreSQL、HTTP、Webhook、Excel/CSV、企微/钉钉、SMTP、MQTT。每个连接器独立版本，流程锁定版本，升级不影响存量流程。',en:'ERP, BI, MySQL/PostgreSQL, HTTP, webhooks, Excel/CSV, WeCom/DingTalk, SMTP, MQTT. Each connector is versioned and flows pin a version.'}}],
+ screen:{zh:'流程执行 · 库存预警转采购申请',en:'Run · stock alert to requisition'},
+ tools:[['定时报表推送','报表自己送到眼前，不用等人去点开','Scheduled report delivery','Reports arrive on their own; nobody has to open one'],['库存预警转采购申请','低于安全库存自动起草采购申请','Stock alert to requisition','Below safety stock, a requisition is drafted'],['异常派单与升级','报上来的异常自动找到人，超时自动升级','Dispatch and escalation','A reported exception finds its owner and escalates on timeout'],['Excel 台账自动入库','共享目录丢个文件，数据自己进系统','Excel ledgers, loaded automatically','Drop a file in the shared folder and the data lands in the system'],['应收逾期催收','逾期清单自动派到业务员，超时升级','Overdue receivables chasing','Overdue lists go to the rep and escalate on timeout'],['月结数据完整性检查','月结前先告诉你哪儿还缺单','Month-end completeness check','Tells you which documents are missing before close'],['Agent 一句话建流程','业务自己说需求，不用排 IT 的档期','Build a flow in one sentence','Business users say what they need, with no IT queue']],
+ route:{zh:'典型链路 · 库存预警转采购申请',en:'Typical chain · stock alert to requisition'},
+ steps:[{zh:'每小时查 ERP 库存',en:'Poll ERP stock hourly'},{zh:'筛出低于安全库存的物料',en:'Filter below safety stock'},{zh:'生成采购申请草稿',en:'Draft a requisition'},{zh:'人工确认（写操作清单可见）',en:'Human confirms, writes listed'},{zh:'提交 ERP',en:'Submit to ERP'},{zh:'通知采购员',en:'Notify the buyer'},{zh:'记录执行轨迹',en:'Record the trace'}],
+ price:{unit:{zh:'按月执行量分档',en:'Tiered by monthly executions'},
+  inc:[['可视化画布与版本管理','Visual canvas and version management'],['Agent 一句话生成流程','Agent drafts a flow from a sentence'],['模拟试跑与写操作确认','Dry runs and write confirmation'],['执行轨迹与失败解释','Execution traces and failure explanations'],['官方模板库','Official template library'],['RBAC 与审计日志','RBAC and audit logs']],
+  exc:[['定制连接器开发','Custom connector development'],['超出档位的执行量（按量加购）','Executions beyond your tier, bought as needed']],
+  basis:{zh:'执行量按「节点执行次数」计，档位 [待定]',en:'Counted per node run; tiers [TBD]'}}
+},
+{
+ id:'bi',no:'02',c:'bi',av:'cfo',
+ n:{zh:'BI 报表',en:'BI reporting'},
+ meta:{zh:'7 个工具 · 出口',en:'7 tools · an output'},
+ tocline:{zh:'经营报表定时生成，口径统一到一处',en:'Operating reports generate on schedule, on one set of definitions'},
+ tocwho:{zh:'财务负责人',en:'Head of finance'},
+ hook:{zh:'管理层想问的是「毛利率为什么掉了」。但在报表出来之前，这个问题没人能回答。',
+       en:'What leadership wants to ask is why the margin fell. Until the report exists, nobody can answer.'},
+ who:{role:{zh:'财务负责人',en:'Head of finance'},
+      name:{zh:'每月初需集中投入人力汇总报表',en:'Every month starts with days of manual consolidation'},
+      d:{zh:'这家企业做钕铁硼永磁材料，有自建 ERP 和多个独立业务系统，经营数据散在 ERP、生产系统和一堆 Excel 台账里。月度经营分析靠人工汇总，等报表出来，当月已经过去三分之一。',
+         en:'The company makes NdFeB magnets on an in-house ERP plus several separate systems; operating data sits across ERP, production and a pile of Excel ledgers. The monthly analysis is assembled by hand, and by the time it lands a third of the month is gone.'}},
+ story:{time:{zh:'12 月 3 日 06:00 · 没有人在办公室',en:'3 December, 06:00 · nobody is in the office'},
+   ps:[{zh:'工作流按点从 ERP 和生产系统取数、清洗、按组织和产品线聚合，推进 BI 数据集，日报在六点前生成完毕。',en:'On schedule, the flow pulls from ERP and the production system, cleans, aggregates by org and product line, pushes to the BI dataset, and renders the report before six.'},
+       {zh:'06:00 整，厂长的企微收到昨天的经营数。图表数值直接标在图上 —— 他在去工厂的车上，不用放大、不用悬浮，一眼能核对。',en:'At six the plant manager gets yesterday&#39;s numbers on WeCom. Values are printed on the chart itself, so in the car on the way in he can check them without zooming or hovering.',hi:1}],
+   then:{zh:'毛利率 18.4%，低于设定的 20%。这一格不只是变红 —— 它是一个 Webhook，当场触发了复核流程，并且通知到了对应负责人。等他到厂里，复核任务已经在对方手上。',en:'Gross margin reads 18.4%, below the 20% threshold. That cell does not merely turn red: it is a webhook, and it has already started a review and notified the owner. By the time he reaches the plant the task is in someone&#39;s hands.'}},
+ caps:[
+  {t:{zh:'拖拽搭报表与大屏',en:'Drag-built reports and wallboards'},d:{zh:'指标、维度、图表类型拖出来就是一张报表；经营总览、销售、采购、应收、成本、现金流等成套模板开箱可用。',en:'Drag measures, dimensions and chart types into a report; templates for overview, sales, purchasing, receivables, cost and cash flow ship ready to use.'}},
+  {t:{zh:'定时推送与订阅',en:'Scheduled delivery'},d:{zh:'日报、周报、月报按点生成，推企微/钉钉/邮件。谁能看哪张表、哪几个工厂，按角色控制。',en:'Daily, weekly and monthly reports generate on time to WeCom, DingTalk or email, with who sees which report and which plants controlled by role.'}},
+  {t:{zh:'移动端同源',en:'Mobile from the same source'},d:{zh:'同一份数据自动生成手机版，图表数值直接标在图上，不靠悬浮，车间和出差路上都能看。',en:'The same data renders a mobile version with values printed on the chart rather than hidden behind hover.'}},
+  {t:{zh:'异常回触发',en:'Exceptions trigger back'},d:{zh:'指标越界不只是染个红色 —— 它是一个 Webhook，直接触发工作流去查、去通知、去建任务。',en:'A breached threshold is not a red cell but a webhook that starts a flow to check, notify and open a task.'}}],
+ screen:{zh:'经营总览 · 2026 年 11 月',en:'Operating overview · Nov 2026'},
+ tools:[['月度经营总览','一张表看清这个月赚没赚到钱','Monthly operating overview','One report that says whether the month made money'],['销售日报与排行','昨天卖了多少，谁卖的，回款了没有','Daily sales and rankings','What sold yesterday, who sold it, whether it was paid'],['应收账龄与催收看板','哪些钱该收了，哪些快成坏账了','Receivables ageing and chasing','What is due, and what is turning bad'],['采购成本与价差分析','同样的料，这个月比上个月贵了多少','Purchase cost and price variance','How much more the same material costs this month'],['生产日报（产量 / 良率 / 稼动）','昨天各条线产了多少，废了多少','Daily production: output, yield, utilisation','What each line produced yesterday, and what it scrapped'],['现金流与资金计划','这个月的钱够不够用','Cash flow and funding plan','Whether this month\'s cash is enough'],['移动端经营驾驶舱','老板在手机上也能把数看清楚','Mobile operating cockpit','The numbers stay readable on a phone']],
+ route:{zh:'典型链路 · 每日经营日报',en:'Typical chain · the daily operating report'},
+ steps:[{zh:'定时 06:00 触发',en:'Fires at 06:00'},{zh:'拉 ERP 昨日单据 + MES 产量',en:'Pull ERP documents and MES output'},{zh:'清洗 / 按产线聚合',en:'Clean and aggregate by line'},{zh:'推送 BI 数据集',en:'Push to the BI dataset'},{zh:'生成日报图表',en:'Render the report'},{zh:'企微推送给厂长',en:'Deliver to the plant manager'},{zh:'毛利率低于阈值 → 触发复核流程',en:'Margin below threshold starts a review'}],
+ cse:{
+  who:{zh:'某钕铁硼磁材制造企业',en:'An NdFeB magnet manufacturer'},
+  h:{zh:'月度经营报表从 [待填] 天缩到 [待填] 分钟',en:'Monthly reporting: [TBD] days to [TBD] minutes'},
+  q:{zh:'以前每个月初财务要停下手里的活，专门拼三天报表。现在早上打开手机就是昨天的数。',en:'Finance used to drop everything for three days at the start of each month. Now yesterday&#39;s numbers are on the phone in the morning.'},
+  by:{zh:'[待填] · [待填：财务总监 / 总经理]',en:'[TBD] · [TBD: CFO / GM]'},
+  ind:{zh:'稀土永磁材料',en:'Rare-earth permanent magnets'},
+  scale:{zh:'[待填：员工数 / 年产能 / 营收区间]',en:'[TBD: headcount / capacity / revenue band]'},
+  use:{zh:'BI 报表 · 工作流 / Agent',en:'BI reporting · Workflow / Agent'},
+  bg:{zh:'这家企业做钕铁硼永磁材料，有自建 ERP 和多个独立的业务系统。经营数据分散在 ERP、生产系统和一堆 Excel 台账里，月度经营分析靠财务人工汇总。管理层想看的「毛利率为什么掉了」这类问题，往往要等一周才能拿到能讨论的材料。',
+      en:'The company makes NdFeB magnets on an in-house ERP plus several separate systems. Operating data is spread across ERP, production and Excel ledgers, and the monthly analysis is assembled by hand — so a question like &#34;why did the margin fall&#34; took a week to become something you could discuss.'},
+  pains:[
+   {t:{zh:'报表周期跟不上决策',en:'Reporting slower than decisions'},d:{zh:'月度经营报表需要 [待填] 天人工汇总，等报表出来，当月已经过去三分之一。',en:'The monthly report took [TBD] days to assemble; by the time it existed, a third of the month was gone.'}},
+   {t:{zh:'口径不统一',en:'Definitions disagreed'},d:{zh:'财务口径和业务口径对不上，同一个指标在不同会议上出现 [待填] 个版本，开会先花半小时对数。',en:'Finance and operations did not agree; the same measure appeared in [TBD] versions across meetings, and half an hour went on reconciling first.'}},
+   {t:{zh:'手机上看不了',en:'Unreadable on a phone'},d:{zh:'管理层出差在外只能看截图，图表数字小到看不清，没法当场判断对错。',en:'On the road, leadership had screenshots with numbers too small to read, and no way to judge them on the spot.'}}],
+  did:[
+   {zh:'梳理 18 张核心报表的指标口径，建立统一的数据字典，重量与金额拆成独立指标，不混在一起',en:'Agreed definitions across 18 core reports into one data dictionary, with weight and value kept as separate measures'},
+   {zh:'用工作流每日定时从 ERP 与生产系统取数、清洗、按组织与产品线聚合',en:'A scheduled flow pulls, cleans and aggregates from ERP and production by org and product line'},
+   {zh:'搭建经营总览、销售、采购、应收、成本、现金流等成套报表，PC 与移动端同源生成',en:'Built the full report set — overview, sales, purchasing, receivables, cost, cash flow — rendered from one source for desktop and mobile'},
+   {zh:'移动端图表数值直接标注在图上，不依赖鼠标悬浮，手机上一眼能核对数字',en:'Mobile charts print values on the chart instead of relying on hover'},
+   {zh:'关键指标越界时自动触发复核流程并通知对应负责人',en:'Breached thresholds start a review and notify the owner'}],
+  tab:[[{zh:'月度经营报表出具时间',en:'Time to produce the monthly report'},{zh:'[待填] 天',en:'[TBD] days'},{zh:'[待填] 分钟',en:'[TBD] min'}],
+       [{zh:'每月财务人工工时',en:'Finance man-hours per month'},{zh:'[待填] 小时',en:'[TBD] h'},{zh:'[待填] 小时',en:'[TBD] h'}],
+       [{zh:'指标口径争议次数',en:'Disputes over definitions'},{zh:'[待填] 次/月',en:'[TBD] /mo'},{zh:'[待填] 次/月',en:'[TBD] /mo'}],
+       [{zh:'管理层移动端查看率',en:'Leadership mobile usage'},{zh:'[待填]',en:'[TBD]'},{zh:'[待填]',en:'[TBD]'}]]},
+ price:{unit:{zh:'单工厂 · 不限查看人数',en:'Per plant, unlimited viewers'},
+  inc:[['成套经营报表模板（总览 / 销售 / 采购 / 应收 / 成本 / 现金流）','Full report set: overview, sales, purchasing, receivables, cost, cash flow'],['PC 与移动端同源','One source for desktop and mobile'],['定时推送与订阅','Scheduled delivery and subscriptions'],['角色与数据权限','Role and data permissions'],['指标越界回调','Threshold callbacks']],
+  exc:[['数据源对接实施（按数据源计）','Data source integration work, per source'],['定制报表开发','Custom report development']],
+  basis:{zh:'按工厂数递增；集团汇总视为一个额外工厂',en:'By plant count; group consolidation counts as one more plant'}}
+},
+{
+ id:'voice',no:'03',c:'voice',av:'eng',
+ n:{zh:'语音 AI',en:'Voice AI'},
+ meta:{zh:'4 个工具 · 入口',en:'4 tools · the entry point'},
+ tocline:{zh:'现场语音上报，直接生成工单',en:'Spoken reports from the floor, straight into a ticket'},
+ tocwho:{zh:'设备部经理 · 车间工人',en:'Maintenance manager · operators'},
+ hook:{zh:'不是工人不愿意报 —— 是戴着手套在嘈杂车间里填一张手机表单，要花掉他 [待填] 分钟。',
+       en:'It is not that operators will not report. It is that filling a phone form with gloves on in a noisy workshop costs them [TBD] minutes.'},
+ who:{role:{zh:'设备部经理',en:'Maintenance manager'},
+      name:{zh:'设备异常信息滞后，且描述失真',en:'Equipment faults arrive late, and distorted'},
+      d:{zh:'注塑、机加、焊接、总装四个车间，设备异常原先靠纸质记录本加班组长口头转达。等进了 CMMS，常常已经是异常发生几个小时之后，描述还经过了两手转述。',
+         en:'Four workshops — injection, machining, welding, assembly. Exceptions travelled by paper notebook and word of mouth, so by the time one reached CMMS it was hours old and had been retold twice.'}},
+ story:{time:{zh:'周三 14:07 · 3 号线压机旁',en:'Wednesday 14:07 · beside press line 3'},
+   ps:[{zh:'操作工听见压机有异响。手套不摘，手机凑近设备上的二维码扫一下，设备编号、名称、所在产线自动带出来。',en:'An operator hears the press. Gloves stay on; the phone scans the QR code on the machine and the number, name and line come up on their own.'},
+       {zh:'他按住按钮说了一句：「3 号线压机有异响，振动比平时大，先停机检查一下。」松手，语音转成文字，自动归类成设备异常、紧急度高。',en:'He holds the button and says one sentence. On release it becomes text, classified as an equipment fault at high urgency.',hi:1}],
+   then:{zh:'27 秒后，CMMS 工单 WO-2612-0391 已经建好，派给设备部值班班组长，对方手机响了。没有人回办公室，没有人转述。处理完状态回写，上报的这位工人在手机上就能看到进度。',en:'Twenty-seven seconds later ticket WO-2612-0391 exists, assigned to the duty lead whose phone is already ringing. Nobody walked to an office; nobody retold anything. The status is written back, so the operator who reported it can follow the progress on his phone.'}},
+ caps:[
+  {t:{zh:'语音录入',en:'Voice capture'},d:{zh:'巡检、报工、异常上报。扫设备码带出设备档案，语音转文字自动归类到异常类型与紧急程度，离线也能先存后传。',en:'Patrols, job reports, exceptions. Scanning pulls the equipment record; speech is transcribed and classified by type and urgency, and stores offline to send later.'}},
+  {t:{zh:'语音查数',en:'Ask for a number'},d:{zh:'问 BI 要数，不用学报表在哪一层。问的是口径统一的那份数据，答案带出处。',en:'Ask BI directly instead of learning where a report lives; the answer comes from the agreed definitions, with its source.'}},
+  {t:{zh:'语音播报预警',en:'Spoken alerts'},d:{zh:'指标越界、设备报警，主动播报给值班人员，不用盯屏。',en:'Threshold breaches and alarms are read out to whoever is on shift, with no screen to watch.'}},
+  {t:{zh:'直通工单',en:'Straight into a ticket'},d:{zh:'上报即生成 ERP/CMMS 工单并回写工单号，上报人能在手机上看到处理进度。',en:'Reporting creates the ticket and writes the number back, so the reporter can follow progress.'}}],
+ screen:{zh:'车间异常上报 · 手持端',en:'Shop-floor reporting · handheld'},
+ tools:[['车间异常语音上报','戴着手套也能报异常，30 秒进工单','Spoken exception reports','Report with gloves on; a ticket in thirty seconds'],['语音报工','说一句话完成报工，不用回办公室填表','Spoken job reporting','One sentence instead of a form back at the office'],['语音巡检','边走边说，巡检记录自动成表','Spoken patrols','Talk while you walk; the log writes itself'],['语音查数','问一句就有答案，不用学报表在哪一层','Ask for a number','Ask and get the answer, without learning where the report lives']],
+ route:{zh:'典型链路 · 车间异常上报',en:'Typical chain · shop-floor exception reporting'},
+ steps:[{zh:'扫码识别设备',en:'Scan the equipment'},{zh:'语音描述异常',en:'Describe it out loud'},{zh:'自动归类 + 判定紧急程度',en:'Classify and rate urgency'},{zh:'触发工作流',en:'Start the flow'},{zh:'建 CMMS 工单 + 通知班组长',en:'Open a ticket, notify the lead'},{zh:'处理完成回写状态',en:'Write the status back'},{zh:'进入异常统计看板',en:'Land in the exception dashboard'}],
+ cse:{
+  who:{zh:'某机械加工制造企业',en:'A machining manufacturer'},
+  h:{zh:'异常上报从 [待填] 分钟降到 [待填] 秒',en:'Exception reporting: [TBD] minutes to [TBD] seconds'},
+  q:{zh:'工人戴着手套，手机上打字根本不现实。现在扫个码说一句，工单自己就建好了。',en:'Typing on a phone with gloves on was never realistic. Now they scan a code, say one sentence, and the ticket exists.'},
+  by:{zh:'[待填] · [待填：设备部经理]',en:'[TBD] · [TBD: maintenance manager]'},
+  ind:{zh:'机械加工 / 注塑',en:'Machining / injection moulding'},
+  scale:{zh:'[待填：员工数 / 车间数 / 设备台数]',en:'[TBD: headcount / workshops / machines]'},
+  use:{zh:'语音 AI · 工作流 / Agent',en:'Voice AI · Workflow / Agent'},
+  bg:{zh:'该企业有注塑、机加、焊接、总装多个车间，设备异常原先靠纸质记录本加班组长口头转达。到了 CMMS 系统里的工单，常常已经是异常发生几个小时之后，且描述含糊。',
+      en:'With injection, machining, welding and assembly workshops, exceptions travelled by paper notebook and word of mouth. Tickets reached CMMS hours later, with vague descriptions.'},
+  pains:[
+   {t:{zh:'现场录不进去',en:'It could not be captured on site'},d:{zh:'工人戴手套、环境嘈杂，手机表单填写平均 [待填] 分钟，多数人选择口头上报或干脆不报。',en:'With gloves on in a noisy room, a phone form took [TBD] minutes on average, so most reported verbally or not at all.'}},
+   {t:{zh:'信息在传递中丢失',en:'Detail was lost in relay'},d:{zh:'从发现异常到 CMMS 有记录，平均滞后 [待填] 小时，描述经过两手转述后失真。',en:'It took [TBD] hours on average to reach CMMS, and two retellings distorted the description.'}},
+   {t:{zh:'统计不出规律',en:'No pattern could be seen'},d:{zh:'纸质记录无法汇总，哪台设备高频出问题只能凭印象，备件和保养计划没有数据支撑。',en:'Paper cannot be aggregated, so which machine failed most was a matter of impression, and spares and maintenance plans had no data behind them.'}}],
+  did:[
+   {zh:'设备贴二维码，扫码直接带出设备编号、名称、所在产线',en:'QR codes on equipment pull up number, name and line on scan'},
+   {zh:'语音描述异常，自动归类到异常类型与具体表现，紧急程度可一键选择',en:'Spoken descriptions are classified by type and symptom, with urgency one tap away'},
+   {zh:'提交后由工作流派单：建 CMMS 工单、按紧急程度通知对应责任人、超时自动升级',en:'On submit a flow opens the CMMS ticket, notifies by urgency and escalates on timeout'},
+   {zh:'处理状态回写，上报人在手机上能看到进度',en:'Status is written back so the reporter can follow progress'},
+   {zh:'异常数据进入统计看板，输出高频异常设备与类型分布',en:'Exceptions feed a dashboard showing which machines and which faults recur'}],
+  tab:[[{zh:'单次上报耗时',en:'Time per report'},{zh:'[待填] 分钟',en:'[TBD] min'},{zh:'[待填] 秒',en:'[TBD] s'}],
+       [{zh:'异常录入及时率',en:'Reported on time'},{zh:'[待填]',en:'[TBD]'},{zh:'[待填]',en:'[TBD]'}],
+       [{zh:'描述完整率',en:'Complete descriptions'},{zh:'[待填]',en:'[TBD]'},{zh:'[待填]',en:'[TBD]'}],
+       [{zh:'月均上报条数',en:'Reports per month'},{zh:'[待填]',en:'[TBD]'},{zh:'[待填]',en:'[TBD]'}]]},
+ price:{unit:{zh:'每 50 个使用账号',en:'Per 50 accounts'},
+  inc:[['语音录入（巡检 / 报工 / 异常上报）','Voice capture: patrols, job reports, exceptions'],['语音查数','Ask for a number'],['语音播报预警','Spoken alerts'],['设备二维码与档案','Equipment QR codes and records'],['异常统计看板','Exception dashboard']],
+  exc:[['CMMS / 工单系统对接实施','CMMS / ticketing integration work'],['离线语音模型私有化部署','On-premise offline speech model']],
+  basis:{zh:'按账号数分档，车间共用账号按工位算',en:'Tiered by accounts; shared floor accounts counted per station'}}
+},
+{
+ id:'mkt',no:'04',c:'mkt',av:'buy',
+ n:{zh:'数据行情系统',en:'Market data'},
+ meta:{zh:'3 个工具 · 外部变量',en:'3 tools · the outside world'},
+ tocline:{zh:'行情异动自动预警并触发采购决策',en:'Price moves raise an alert and start the purchasing decision'},
+ tocwho:{zh:'采购负责人',en:'Head of procurement'},
+ hook:{zh:'知道它涨了没有用 —— 要知道这一波涨价，吃掉我手上订单多少毛利。',
+       en:'Knowing the price went up is not the point. The point is how much margin this move takes out of the orders already on the books.'},
+ who:{role:{zh:'采购负责人',en:'Head of procurement'},
+      name:{zh:'价格判断依赖人工盯盘与个人经验',en:'Pricing calls rest on manual watching and experience'},
+      d:{zh:'主要原材料价格波动大，采购团队原先靠人工每天刷行情网站、截图发群，价格判断依赖个人经验，没有和在手订单、库存成本联动。周末和夜间是空窗。',
+         en:'The main raw materials swing hard. The team refreshed price sites by hand, posted screenshots to a group, and judged by experience, with no link to open orders or stock cost — and nothing at all at night or over a weekend.'}},
+ story:{time:{zh:'周五 22:40 · 没有人在看屏幕',en:'Friday 22:40 · nobody is watching a screen'},
+   ps:[{zh:'钕铁硼毛坯报价越过了设定的 +5% 阈值。换做以前，这件事要等到周一早上才有人发现。',en:'The NdFeB blank quote crosses the +5% threshold. In the old world nobody would notice until Monday morning.'},
+       {zh:'命中阈值直接触发工作流：拉在手订单、拉库存成本、按 BOM 测算这一波涨价对毛利的影响，生成一份决策简报。',en:'The hit starts a flow: pull open orders, pull stock cost, run the BOM, and produce a short decision brief on what the move does to margin.',hi:1}],
+   then:{zh:'简报推到采购负责人手机上，锁不锁价由人决定。决策结果回写 ERP 采购计划 —— 当时的价格、测算依据、谁拍的板，全程留痕，下个月复盘的时候有据可查。',en:'The brief lands on the head of procurement&#39;s phone; whether to lock the price is a human call. The decision is written back to the ERP plan, with the price, the reasoning and the name on the record — so next month&#39;s review has something to stand on.'}},
+ caps:[
+  {t:{zh:'实时行情',en:'Live prices'},d:{zh:'跟踪品类 [待填：稀土 / 金属 / 能源 / 行业指数]。来源、更新频率、历史深度在交付时逐项确认。',en:'Categories tracked: [TBD: rare earths / metals / energy / indices]. Sources, frequency and history depth confirmed item by item at delivery.'}},
+  {t:{zh:'涨跌预警',en:'Threshold alerts'},d:{zh:'按品类设阈值（绝对价、涨跌幅、区间突破），命中后推送到人，也推送到流程。',en:'Thresholds per category — absolute price, percentage move, range break — and a hit goes to a person and to a flow.'}},
+  {t:{zh:'成本影响测算',en:'Cost impact modelling'},d:{zh:'把行情价和 BOM、在手订单、库存成本放在一起算，看这一波涨价吃掉多少毛利。',en:'Combine the price with the BOM, open orders and stock cost to see how much margin a move takes.'}},
+  {t:{zh:'决策留痕',en:'Decisions on the record'},d:{zh:'每次预警、每次锁价决策、当时的价格与判断依据都存档，复盘时有据可查。',en:'Every alert, every hedging decision, the price at the time and the reasoning are archived for review.'}}],
+ screen:{zh:'原材料行情 · 钕铁硼毛坯',en:'Raw material prices · NdFeB blanks'},
+ tools:[['原材料行情看板','今天的料价，不用一个个网站去刷','Raw material price board','Today\'s prices, without refreshing site after site'],['涨跌阈值预警','价格越线主动找你，不用你去找它','Threshold alerts','The price comes to you when it crosses the line'],['成本影响测算','这一波涨价，吃掉多少毛利','Cost impact modelling','How much margin this move takes']],
+ route:{zh:'典型链路 · 涨价预警到锁价',en:'Typical chain · from price alert to a locked price'},
+ steps:[{zh:'行情轮询',en:'Poll the market'},{zh:'涨幅超阈值',en:'Move exceeds threshold'},{zh:'拉在手订单与库存',en:'Pull open orders and stock'},{zh:'测算毛利影响',en:'Model the margin impact'},{zh:'推送采购负责人',en:'Notify procurement'},{zh:'人工决策锁价',en:'Human decides to lock'},{zh:'回写 ERP 采购计划',en:'Write back to the ERP plan'}],
+ cse:{
+  who:{zh:'某原材料采购量较大的制造企业',en:'A manufacturer with heavy raw-material spend'},
+  h:{zh:'行情预警提前 [待填]，单批次采购成本变化 [待填]',en:'Alerts [TBD] earlier; per-batch cost change [TBD]'},
+  q:{zh:'[待填：客户原话]',en:'[TBD: customer quote]'},
+  by:{zh:'[待填] · [待填：采购总监]',en:'[TBD] · [TBD: procurement director]'},
+  ind:{zh:'[待填]',en:'[TBD]'},
+  scale:{zh:'[待填：年采购额]',en:'[TBD: annual spend]'},
+  use:{zh:'数据行情系统 · 工作流 / Agent',en:'Market data · Workflow / Agent'},
+  bg:{zh:'该企业主要原材料价格波动大，采购团队原先靠人工每天刷行情网站、截图发群，价格判断依赖个人经验，没有和在手订单、库存成本联动。',
+      en:'With volatile raw materials, the team refreshed price sites by hand and posted screenshots, judging by experience with no link to open orders or stock cost.'},
+  pains:[
+   {t:{zh:'行情靠人盯',en:'Prices watched by hand'},d:{zh:'每天 [待填] 人次手动查价，周末和夜间空窗。',en:'[TBD] manual checks a day, and nothing at night or over a weekend.'}},
+   {t:{zh:'看到价格看不到影响',en:'A price with no consequence attached'},d:{zh:'知道涨了，但算不清这一波吃掉多少毛利，决策没有依据。',en:'They knew it had risen but could not say what it cost them, so the decision had nothing to stand on.'}},
+   {t:{zh:'反应慢',en:'Slow to act'},d:{zh:'从价格异动到采购动作平均 [待填] 天。',en:'[TBD] days on average from a price move to a purchasing action.'}}],
+  did:[
+   {zh:'接入目标品类行情数据源，按品类设置阈值（绝对价 / 涨跌幅 / 区间突破）',en:'Connected the price sources and set thresholds per category: absolute, percentage, range break'},
+   {zh:'命中阈值触发工作流，自动拉取在手订单与库存成本',en:'A hit starts a flow that pulls open orders and stock cost'},
+   {zh:'测算本次价格变化对毛利的影响，生成决策简报',en:'Models the margin impact and writes a decision brief'},
+   {zh:'推送采购负责人，人工决策是否锁价',en:'Pushes it to procurement, who decide whether to lock'},
+   {zh:'决策结果回写 ERP 采购计划，全过程留痕',en:'Writes the decision back to the ERP plan, with the whole trail kept'}],
+  tab:[[{zh:'行情预警提前量',en:'Warning lead time'},{zh:'[待填]',en:'[TBD]'},{zh:'[待填]',en:'[TBD]'}],
+       [{zh:'从异动到采购动作',en:'Move to purchasing action'},{zh:'[待填] 天',en:'[TBD] days'},{zh:'[待填] 小时',en:'[TBD] h'}],
+       [{zh:'单批次采购成本变化',en:'Per-batch cost change'},{zh:'[待填]',en:'[TBD]'},{zh:'[待填]',en:'[TBD]'}],
+       [{zh:'人工查价工时',en:'Hours spent checking prices'},{zh:'[待填] 小时/周',en:'[TBD] h/wk'},{zh:'[待填] 小时/周',en:'[TBD] h/wk'}]]},
+ price:{unit:{zh:'按跟踪品类数',en:'By tracked categories'},
+  inc:[['实时行情与历史走势','Live prices and history'],['涨跌阈值预警','Threshold alerts'],['成本影响测算','Cost impact modelling'],['决策留痕','Decisions on the record']],
+  exc:[['第三方行情数据源的采购费用（如有）','Third-party market data fees, if any']],
+  basis:{zh:'品类数分档，[待填：首批可跟踪品类清单]',en:'Tiered by categories; [TBD: initial category list]'}}
+}];
+
+var HUBCASES=[
+ {p:{zh:'经营数据案例 · 钕铁硼磁材企业',en:'Operating data · NdFeB manufacturer'},d:{zh:'每日定时从 ERP 与生产系统取数、清洗、按组织与产品线聚合，再把越界指标回触发成复核流程。',en:'It pulls, cleans and aggregates from ERP and production every day, then turns a breached threshold into a review.'}},
+ {p:{zh:'车间异常上报案例 · 机械加工企业',en:'Shop-floor reporting · machining manufacturer'},d:{zh:'上报提交之后由它派单：建 CMMS 工单、按紧急程度通知责任人、超时自动升级、处理状态回写。',en:'After a report is submitted it dispatches: opens the CMMS ticket, notifies by urgency, escalates on timeout, writes the status back.'}},
+ {p:{zh:'原材料涨价预警案例',en:'Raw material price alerts'},d:{zh:'阈值命中后由它拉在手订单与库存成本、测算毛利影响、推送决策、把结果回写 ERP 采购计划。',en:'Once a threshold is hit it pulls orders and stock cost, models the impact, pushes the decision and writes the result back to the ERP plan.'}}
+];
+
+var timers=[];
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearT(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
+
+function demo(id,b){
+  if(id==='bi'){
+    b.innerHTML='<div class="kpis">'+
+      '<div class="kpi"><div class="lb">'+T('营业收入','Revenue')+'</div><div class="v" data-to="15.62">0.00<span class="u">'+T('亿元','00M')+'</span></div></div>'+
+      '<div class="kpi w"><div class="lb">'+T('毛利率','Gross margin')+'</div><div class="v" data-to="18.4">0.0<span class="u">%</span></div></div>'+
+      '<div class="kpi"><div class="lb">'+T('经营现金流','Operating cash flow')+'</div><div class="v" data-to="1.27">0.00<span class="u">'+T('亿元','00M')+'</span></div></div></div>'+
+      '<div class="bars"><div></div><div></div><div></div><div></div><div></div><div></div></div>'+
+      '<div class="axis"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span></div>'+
+      '<div class="toast" data-t="1"><b>'+T('06:00 已自动推送至企微','06:00 · delivered to WeCom')+'</b> · '+T('厂长、财务总监','plant manager, CFO')+'</div>'+
+      '<div class="toast w" data-t="2"><b>'+T('毛利率 18.4% 低于阈值 20%','Margin 18.4%, below the 20% threshold')+'</b> · '+T('已触发复核流程','review flow started')+'</div>';
+    var hs=[46,62,54,71,58,83],bars=b.querySelectorAll('.bars div');
+    later(function(){bars.forEach(function(d,i){later(function(){d.style.height=hs[i]+'%'},i*90)})},150);
+    b.querySelectorAll('.kpi .v').forEach(function(v){
+      var to=parseFloat(v.dataset.to),dp=(v.dataset.to.split('.')[1]||'').length,u=v.querySelector('.u').outerHTML,
+          t0=Date.now(),iv=setInterval(function(){
+            var k=Math.min(1,(Date.now()-t0)/1100),e=1-Math.pow(1-k,3);
+            v.innerHTML=(to*e).toFixed(dp)+u; if(k>=1)clearInterval(iv);
+          },40);
+      timers.push(iv);
+    });
+    later(function(){b.querySelector('[data-t="1"]').classList.add('on')},1500);
+    later(function(){b.querySelector('[data-t="2"]').classList.add('on')},3300);
+  }
+  else if(id==='voice'){
+    b.innerHTML='<div class="vwave on">'+Array(21).join('<i></i>')+'</div>'+
+      '<div class="vtxt"><span class="cur"></span></div>'+
+      '<div class="vchips"><span>'+T('设备：3 号线 100T 压机','Machine: line 3, 100T press')+'</span><span>'+T('类型：设备异常','Type: equipment fault')+'</span><span>'+T('紧急度：高','Urgency: high')+'</span></div>'+
+      '<div class="ticket">'+
+      '<div class="r"><span>'+T('CMMS 工单号','CMMS ticket')+'</span><b>WO-2612-0391</b></div>'+
+      '<div class="r"><span>'+T('派给','Assigned to')+'</span><b>'+T('设备部 · 值班班组长','Maintenance · duty lead')+'</b></div>'+
+      '<div class="r"><span>'+T('耗时','Elapsed')+'</span><b>'+T('27 秒','27 s')+'</b></div></div>';
+    var full=T('3 号线压机有异响，振动比平时大，先停机检查一下。','Press on line 3 is making a noise, vibration is up, stopping it for a check.'),
+        vt=b.querySelector('.vtxt'),i=0;
+    function type(){ if(i<=full.length){vt.innerHTML=esc(full.slice(0,i))+'<span class="cur"></span>';i++;later(type,48)}
+      else{ vt.innerHTML=esc(full); b.querySelector('.vwave').classList.remove('on');
+        b.querySelectorAll('.vchips span').forEach(function(c,k){later(function(){c.classList.add('on')},k*300)});
+        later(function(){b.querySelector('.ticket').classList.add('on')},1150); } }
+    later(type,400);
+  }
+  else if(id==='mkt'){
+    b.innerHTML='<div class="mchart"><svg viewBox="0 0 560 190" aria-hidden="true">'+
+      '<line x1="20" y1="58" x2="540" y2="58" stroke="#FF9F43" stroke-width="1.2" stroke-dasharray="5 6" opacity=".8"/>'+
+      '<text x="24" y="50" font-size="11" fill="#FF9F43" font-family="Manrope,sans-serif">'+T('预警阈值 +5%','Alert threshold +5%')+'</text>'+
+      '<polyline class="mline" fill="none" stroke="#0D85DD" stroke-width="2.4" stroke-linejoin="round" points="20,158 84,150 148,154 212,140 276,128 340,112 404,90 468,52 532,36"/>'+
+      '<circle class="mdot" cx="468" cy="52" r="6" fill="#FF9F43"/>'+
+      '<text x="20" y="182" font-size="11" fill="#7d8db0" font-family="Manrope,sans-serif">'+T('近 9 个交易日 · 示意数据','Last 9 sessions · illustrative')+'</text></svg></div>'+
+      '<div class="mcost">'+
+      '<div><div class="lb">'+T('本次涨幅','Move')+'</div><div class="v" style="color:var(--warn)">+6.2%</div></div>'+
+      '<div><div class="lb">'+T('在手订单受影响','Open orders affected')+'</div><div class="v"><span class="tbd">[待填]</span></div></div>'+
+      '<div><div class="lb">'+T('毛利影响测算','Margin impact')+'</div><div class="v"><span class="tbd">[待填]</span></div></div></div>'+
+      '<div class="toast w"><b>'+T('钕铁硼毛坯 +6.2% 越过阈值','NdFeB blanks +6.2%, threshold crossed')+'</b> · '+T('已推送采购负责人，锁价流程待确认','sent to procurement; lock awaiting approval')+'</div>';
+    later(function(){b.querySelector('.mline').classList.add('on')},100);
+    later(function(){b.querySelector('.mdot').classList.add('on')},2050);
+    later(function(){b.querySelector('.toast').classList.add('on')},2400);
+  }
+  else{
+    var ns=[[T('每小时查 ERP 库存','Poll ERP stock'),'trigger · cron 0 * * * *'],[T('筛出低于安全库存','Filter below safety'),'filter · 12 → 3'],[T('生成采购申请草稿','Draft requisition'),'agent · draft'],[T('人工确认','Human confirm'),'human task'],[T('提交 ERP','Submit to ERP'),'write · PR-2612-044'],[T('通知采购员','Notify buyer'),'wecom'],[T('记录执行轨迹','Record trace'),'audit']];
+    b.innerHTML='<div class="wfn">'+ns.map(function(n){return '<div class="n"><b>'+esc(n[0])+'</b>'+esc(n[1])+'</div>'}).join('')+'</div><div class="wflog"></div>';
+    var el=b.querySelectorAll('.wfn .n'),lg=b.querySelector('.wflog');
+    var lines=[T('<b>✓</b> 触发 · 2026-12-10 14:00:00','<b>✓</b> Triggered · 2026-12-10 14:00:00'),
+      T('<b>✓</b> 库存筛选 · 命中 3 条低于安全库存','<b>✓</b> Stock filter · 3 below safety'),
+      T('<b>✓</b> Agent 生成采购申请草稿 · 3 行','<b>✓</b> Agent drafted a requisition · 3 lines'),
+      T('<i>⏸</i> 等待人工确认 · 写操作 1 项（ERP 创建采购申请）','<i>⏸</i> Waiting on a human · 1 write (create requisition in ERP)'),
+      T('<b>✓</b> 已确认，提交 ERP · PR-2612-044','<b>✓</b> Approved, submitted · PR-2612-044'),
+      T('<b>✓</b> 企微通知采购员','<b>✓</b> Buyer notified on WeCom'),
+      T('<b>✓</b> 执行完成 · 7 节点 · 耗时 3.2 秒','<b>✓</b> Done · 7 nodes · 3.2 s')];
+    ns.forEach(function(n,i){
+      later(function(){
+        if(i){el[i-1].classList.remove('on');el[i-1].classList.add('done')}
+        el[i].classList.add('on');
+        var d=document.createElement('div');d.innerHTML=lines[i];lg.appendChild(d);lg.scrollTop=1e6;
+        if(i===ns.length-1)later(function(){el[i].classList.remove('on');el[i].classList.add('done')},500);
+      },260+i*600);
+    });
+  }
+}
+
+function chapter(p){
+  var h='';
+  h+='<div class="panel" id="'+p.id+'" data-c="'+p.c+'">';
+  h+='<div class="phead"><div class="ptop"><span class="pnow">'+T('正在看','Viewing')+' · '+t2(p.n)+'</span>'+
+     '<span class="meta">'+p.no+' / 04 · '+t2(p.meta)+'</span></div>'+
+     '<h2>'+t2(p.n)+'</h2><p class="hook">'+t2(p.hook)+'</p></div><div class="pbody">';
+
+  h+='<div class="step"><span class="sn">1</span><div class="sc">'+
+     '<p class="k">'+T('典型用户','Typical users')+'</p>'+
+     '<div class="who"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">'+AV[p.av]+'</svg></span>'+
+     '<div><span class="rl">'+t2(p.who.role)+'</span><b>'+t2(p.who.name)+'</b><p>'+t2(p.who.d)+'</p></div></div></div></div>';
+
+  h+='<div class="step"><span class="sn">2</span><div class="sc">'+
+     '<p class="k">'+T('真实场景','In practice')+'</p><div class="moment">'+
+     '<div class="story"><div class="time">'+t2(p.story.time)+'</div>'+
+     p.story.ps.map(function(x){return '<p'+(x.hi?' class="hi"':'')+'>'+x[L]+'</p>'}).join('')+
+     '<div class="then">'+p.story.then[L]+'</div></div>'+
+     '<div class="screen" data-demo="'+p.id+'"><div class="sbar"><i></i><i></i><i></i><span class="t">'+t2(p.screen)+'</span><span class="live">'+T('演示中','live')+'</span></div>'+
+     '<div class="sbody"></div><div class="sfoot"><p class="nt">'+T('流程演示 · 界面与数据为示意','Process demo · illustrative interface and data')+'</p>'+
+     '<button class="replay">↻ '+T('重放','Replay')+'</button></div></div></div></div></div>';
+
+  h+='<div class="step"><span class="sn">3</span><div class="sc">'+
+     '<p class="k">'+T('核心能力','Core capabilities')+'</p><div class="caps">'+
+     p.caps.map(function(c){return '<div class="cap"><b>'+t2(c.t)+'</b><p>'+t2(c.d)+'</p></div>'}).join('')+
+     '</div></div></div>';
+
+  h+='<div class="step"><span class="sn">4</span><div class="sc">'+
+     '<p class="k">'+T('包含工具 · '+p.tools.length+' 个','Included tools · '+p.tools.length)+'</p><div class="tgrid">'+
+     p.tools.map(function(t){return '<div><b>'+esc(L==='en'?t[2]:t[0])+'</b><p>'+esc(L==='en'?t[3]:t[1])+'</p></div>'}).join('')+
+     '</div></div></div>';
+
+  h+='<div class="step"><span class="sn">5</span><div class="sc"><div class="route">'+
+     '<div class="rhead"><h3>'+t2(p.route)+'</h3><button class="btn b1 runb" style="min-height:36px;margin-left:auto;font-size:13.5px">'+T('运行','Run')+'</button></div>'+
+     '<div class="rsteps">'+p.steps.map(function(s,i){return (i?'<span class="rar">→</span>':'')+'<span class="rst">'+t2(s)+'</span>'}).join('')+'</div>'+
+     '</div></div></div>';
+
+  h+='<div class="step"><span class="sn">6</span><div class="sc">';
+  if(p.hub){
+    h+='<p class="k">'+T('在客户案例中的角色','Its role across the customer cases')+'</p>'+
+       '<div class="case"><div class="cbody"><p class="cbg">'+
+       T('工作流是三个客户案例共同的执行底座：BI 发现指标异常、语音捕捉现场问题、行情捕捉价格异动，后续的取数、派单、回写与留痕都由它完成。',
+         'Workflow is the execution layer shared by all three customer cases: BI finds the exception, voice captures what happens on the floor, market data catches the price move — the retrieval, dispatch, write-back and audit trail all run here.')+'</p>'+
+       '<ul class="did">'+HUBCASES.map(function(x){return '<li><b style="color:var(--ink)">'+t2(x.p)+'</b> — '+t2(x.d)+'</li>'}).join('')+'</ul>'+
+       '<p class="k" style="margin-top:28px">'+T('客户反馈的变化','Reported outcomes')+'</p>'+
+       '<table class="ctab"><thead><tr><th>'+T('指标','MEASURE')+'</th><th>'+T('上线前','BEFORE')+'</th><th>'+T('上线后','AFTER')+'</th></tr></thead><tbody>'+
+       '<tr><td>'+T('客户自建流程占比','Flows built by the customer')+'</td><td>'+T('[待填]','[TBD]')+'</td><td>'+T('[待填]','[TBD]')+'</td></tr>'+
+       '<tr><td>'+T('一条流程从想法到上线','Idea to live flow')+'</td><td>'+T('[待填]','[TBD]')+'</td><td>'+T('[待填]','[TBD]')+'</td></tr>'+
+       '<tr><td>'+T('每月自动执行次数','Automated runs per month')+'</td><td>'+T('[待填]','[TBD]')+'</td><td>'+T('[待填]','[TBD]')+'</td></tr>'+
+       '</tbody></table></div></div>';
+  }else{
+    var c=p.cse;
+    h+='<p class="k">'+T('客户案例','Customer case')+'</p><div class="case">'+
+      '<div class="ctop"><span class="who2">'+t2(c.who)+'</span><h3>'+t2(c.h)+'</h3>'+
+      '<blockquote>'+c.q[L]+'</blockquote><div class="sg">'+t2(c.by)+'</div></div>'+
+      '<div class="cfacts">'+
+      '<div><div class="lb">'+T('行业','INDUSTRY')+'</div><div class="vv">'+t2(c.ind)+'</div></div>'+
+      '<div><div class="lb">'+T('规模','SCALE')+'</div><div class="vv"><span class="tbd">'+t2(c.scale)+'</span></div></div>'+
+      '<div><div class="lb">'+T('使用产品','PRODUCTS USED')+'</div><div class="vv">'+t2(c.use)+'</div></div></div>'+
+      '<div class="cbody">'+
+      '<p class="k">'+T('客户背景','Background')+'</p><p class="cbg">'+t2(c.bg)+'</p>'+
+      '<p class="k">'+T('上线前的主要问题','Before go-live')+'</p><div class="pains">'+
+      c.pains.map(function(x,i){return '<div class="pain"><span class="no">0'+(i+1)+'</span><b>'+t2(x.t)+'</b><p>'+t2(x.d)+'</p></div>'}).join('')+'</div>'+
+      '<p class="k" style="margin-top:30px">'+T('实施过程','The rollout')+'</p><ul class="did">'+
+      c.did.map(function(x){return '<li>'+t2(x)+'</li>'}).join('')+'</ul>'+
+      '<p class="k" style="margin-top:30px">'+T('上线前后对比','Before and after')+'</p>'+
+      '<table class="ctab"><thead><tr><th>'+T('指标','MEASURE')+'</th><th>'+T('上线前','BEFORE')+'</th><th>'+T('上线后','AFTER')+'</th></tr></thead><tbody>'+
+      c.tab.map(function(r){return '<tr><td>'+t2(r[0])+'</td><td>'+t2(r[1])+'</td><td>'+t2(r[2])+'</td></tr>'}).join('')+
+      '</tbody></table></div></div>';
+  }
+  h+='</div></div>';
+
+  h+='<div class="step"><span class="sn">7</span><div class="sc">'+
+     '<p class="k">'+T('订阅与价格','Subscription and pricing')+'</p><div class="pz">'+
+     '<div class="price"><div class="lb">'+T('单独订阅','STANDALONE')+'</div>'+
+     '<b>¥ <span class="tbd">[待定]</span></b> <span>'+T('元 / 年','/ year')+'</span><em>'+t2(p.price.unit)+'</em></div>'+
+     '<div><div class="lb">'+T('订阅包含','INCLUDED')+'</div><ul class="inc">'+
+     p.price.inc.map(function(x){return '<li>'+esc(L==='en'?x[1]:x[0])+'</li>'}).join('')+'</ul></div>'+
+     '<div><div class="lb">'+T('不含','NOT INCLUDED')+'</div><ul class="exc">'+
+     p.price.exc.map(function(x){return '<li>'+esc(L==='en'?x[1]:x[0])+'</li>'}).join('')+'</ul></div></div>'+
+     '<p class="lede" style="font-size:13.5px">'+T('计价口径：','Basis: ')+t2(p.price.basis)+
+     T(' · 实施费另计（数据源对接 / 私有化部署 / 定制连接器），',' · Implementation quoted separately — ')+
+     '<a href="珀码科技官网.html#pricing" style="color:var(--c)">'+T('看完整价格与部署','full pricing')+'</a></p>'+
+     '</div></div>';
+
+  h+='</div></div>';
+  return h;
+}
+
+var cur=CH[0].id;
+
+function bind(){
+  document.querySelectorAll('.runb').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=btn.closest('.route'),st=box.querySelectorAll('.rst'),i=0;
+      st.forEach(function(s){s.classList.remove('on','done')});
+      btn.disabled=true;
+      var iv=setInterval(function(){
+        if(i>0){st[i-1].classList.remove('on');st[i-1].classList.add('done')}
+        if(i<st.length){st[i].classList.add('on');i++}
+        else{clearInterval(iv);st[st.length-1].classList.remove('on');st[st.length-1].classList.add('done');btn.disabled=false}
+      },500);
+      timers.push(iv);
+    });
+  });
+  document.querySelectorAll('.replay').forEach(function(b){
+    b.addEventListener('click',function(){
+      var sc=b.closest('.screen');demo(sc.dataset.demo,sc.querySelector('.sbody'));
+    });
+  });
+}
+
+function render(){
+  document.getElementById('tabs').innerHTML=CH.map(function(p){
+    var on=p.id===cur, tn=p.tools.map(function(t){return esc(L==='en'?t[2]:t[0])});
+    var tl=tn.slice(0,3).join(' · ')+(tn.length>3?T(' … 共 '+tn.length+' 个工具',' … '+tn.length+' tools in all'):'');
+    return '<button class="tab" type="button" role="tab" data-id="'+p.id+'" data-c="'+p.c+'" aria-selected="'+on+'">'+
+      '<span class="no">'+p.no+'</span>'+
+      '<span class="nm"><i class="dot"></i>'+t2(p.n)+'</span>'+
+      '<span class="ln">'+t2(p.tocline)+'</span>'+
+      '<span class="tl">'+tl+'</span>'+
+      '<span class="go">'+(on?T('正在看 ↓','Viewing ↓'):T('看这一个 →','Open →'))+'</span></button>';
+  }).join('');
+  var p=CH.filter(function(x){return x.id===cur})[0];
+  document.getElementById('chapters').innerHTML=chapter(p);
+  bind();
+  var sc=document.querySelector('.screen');
+  if(sc)demo(sc.dataset.demo,sc.querySelector('.sbody'));
+}
+
+/* 切换只换面板，不动上面的导航；如果已经往下翻了，才把 tab 栏拉回到视线里 */
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b||b.dataset.id===cur)return;
+  var rail=document.getElementById('tabs').getBoundingClientRect().top+window.scrollY-92;
+  cur=b.dataset.id; clearT(); render();
+  if(window.scrollY>rail)window.scrollTo({top:rail,behavior:'smooth'});
+});
+
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click',function(){
+    L=b.dataset.set;document.documentElement.dataset.l=L;
+    document.documentElement.lang=L==='en'?'en':'zh-CN';
+    document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    document.title=T('四个产品 · 珀码科技 ProMaterial','Products · ProMaterial');
+    clearT();render();
+  });
+});
+render();
+})();
+</script>
+</body>
+</html>
