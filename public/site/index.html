@@ -493,7 +493,8 @@ nav.top .lang button{color:rgba(242,244,248,.7)}nav.top .lang button[aria-presse
 .dl b{display:block;font-size:19px;margin-top:16px}.dl p{margin:8px 0 0;color:var(--mu);font-size:15px}
 .di{width:48px;height:48px;border-radius:12px;background:var(--p2);display:grid;place-items:center}.di svg{width:26px;height:26px;stroke:var(--ac);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 footer{border-top:1px solid var(--ln);padding:24px max(5vw,16px);color:#8FA2BF;font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer .fnav a{color:#A9B8D0;text-decoration:none;margin-left:18px}footer .fnav a:hover{color:var(--ac)}
 @media(max-width:900px){.dl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
@@ -627,7 +628,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="note"><span class="zh">联系方式待定：<span class="tbd">[待填：邮箱 / 企微 / 电话]</span></span><span class="en">Contact: <span class="tbd">[TBD: email / WeCom / phone]</span></span></p>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 <span class="zh">珀码科技</span><span class="en">ProMaterial</span></span><span>promaterial.ai · <span class="tbd">[待填：备案号]</span></span></div></footer>
+<footer><div class="wrap">
+  <span>© 2026 <span class="zh">珀码科技</span><span class="en">ProMaterial</span> · promaterial.ai · <span class="tbd">[待填：备案号]</span></span>
+  <span class="fnav"><a href="#top"><span class="zh">首页</span><span class="en">Home</span></a><a href="产品.html"><span class="zh">产品</span><span class="en">Products</span></a><a href="#pricing"><span class="zh">价格</span><span class="en">Pricing</span></a><a href="#demo"><span class="zh">预约演示</span><span class="en">Book a demo</span></a></span>
+</div></footer>
 
 <script>
 {
@@ -920,6 +924,20 @@ document.addEventListener('click',e=>{
 });
 setLang(L);
 }
+</script>
+<script>
+/* 页面里的流程板是脚本渲染的，高度会在首次定位之后才撑开；
+   带 #锚点 进来时，渲染完成后再核一次位置，只有确实偏了、而且用户自己没动过才纠正。 */
+(function(){var h=location.hash;if(!h||h.length<2)return;
+ var moved=false,start=window.scrollY;
+ addEventListener('wheel',function(){moved=true},{passive:true,once:true});
+ addEventListener('touchstart',function(){moved=true},{passive:true,once:true});
+ addEventListener('keydown',function(){moved=true},{once:true});
+ var fix=function(){if(moved)return;var el;try{el=document.querySelector(h)}catch(e){return}
+   if(!el)return;var t=el.getBoundingClientRect().top;
+   if(Math.abs(t-96)>40)el.scrollIntoView()};
+ addEventListener('load',function(){fix();setTimeout(fix,200);setTimeout(fix,600)});
+})();
 </script>
 </body>
 </html>
