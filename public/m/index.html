@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>永久经营数据 · 移动版</title>
+<meta http-equiv="refresh" content="0;url=/report/p1-operations-mobile/">
+<style>
+  :root{color-scheme:light}
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:#1f2933}
+  .box{text-align:center;padding:24px}
+  .ring{width:34px;height:34px;margin:0 auto 18px;border:3px solid #e3e8ef;border-top-color:#235649;border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  p{margin:0;font-size:15px;color:#52606d}
+  a{display:inline-block;margin-top:14px;font-size:15px;color:#235649;text-decoration:none;border-bottom:1px solid #235649}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="ring"></div>
+  <p>正在打开永久经营数据移动版…</p>
+  <a id="go" href="/report/p1-operations-mobile/">若没有自动跳转，点这里</a>
+</div>
+<script>
+(function(){
+  var target="/report/p1-operations-mobile/";
+  try{ location.replace(target); }catch(e){}
+  setTimeout(function(){
+    if(location.pathname.indexOf("p1-operations-mobile")<0){ location.href=target; }
+  },600);
+})();
+</script>
+</body>
+</html>
