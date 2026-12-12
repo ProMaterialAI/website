@@ -85,8 +85,16 @@
   .foot a:hover{color:var(--blue)}
   .content{flex:1;position:relative;background:var(--bg);overflow:hidden}
   #frame{width:100%;height:100%;border:0;background:#fff;display:none}
-  .spinner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#fff;z-index:5}
+  .spinner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#fff;z-index:5}
   .spinner.on{display:flex}
+  .spinbox{display:none;text-align:center;font-size:13px;line-height:1.7;color:#5b6675;padding:0 26px}
+  .spinner.on .spinbox{display:block}
+  .spinner.on .ring{display:none}
+  .spinner.loading .ring{display:block}
+  .spinner.loading .spinbox{display:block}
+  #spinMsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #spinRetry{display:none;margin:12px auto 0;padding:8px 24px;border-radius:999px;border:1px solid #cfd7e3;background:#fff;color:#1a7f64;font-size:14px;font-weight:600}
+  .spinner.err #spinRetry{display:inline-block}
   .spinner .ring{width:34px;height:34px;border:3px solid #e3e8ef;border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
 
@@ -360,7 +368,7 @@
     <div class="foot"><span id="visCnt"></span><a id="logout">退出登录</a></div>
   </aside>
   <main class="content">
-    <div class="spinner" id="spinner"><div class="ring"></div></div>
+    <div class="spinner" id="spinner"><div class="ring"></div><div class="spinbox"><div id="spinMsg">正在打开报表…</div><button id="spinRetry" type="button">重 试</button></div></div>
     <iframe id="frame" src="about:blank"></iframe>
     <div class="page mpg" id="pgHome"></div>
     <div class="page mpg" id="pgList"></div>
@@ -481,7 +489,7 @@ function buildNav(){
   nav.innerHTML=html;
   visCnt.textContent="可见 "+vis+" / "+NAV.length+" 项";
 }
-function hideAll(){ pAcc.classList.remove('show'); pPerm.classList.remove('show'); frame.style.display='none'; }
+function hideAll(){ pAcc.classList.remove('show'); pPerm.classList.remove('show'); frame.style.display='none'; try{spinOff();}catch(e){} }
 function setActive(id){
   Array.prototype.forEach.call(nav.querySelectorAll('.nav-item'),function(i){
     i.classList.toggle('active', i.getAttribute('data-src')===id);
@@ -493,12 +501,62 @@ function open(id){
   if(id==="accounts"){ hideAll(); renderAccounts(); pAcc.classList.add('show'); return; }
   if(id==="perms"){ hideAll(); renderPerms(); pPerm.classList.add('show'); return; }
   if(!DATA[id]) return;
-  if(loaded===id){ hideAll(); frame.style.display='block'; return; }
+  if(loaded===id){ hideAll(); frame.style.display='block'; spinOff(); return; }
   loaded=id; hideAll(); frame.style.display='block';
-  spinner.classList.add('on');
-  frame.onload=function(){ spinner.classList.remove('on'); };
-  frame.srcdoc=injectView(b64utf8(DATA[id]), id);
+  spinOn();
+  var _html="";
+  try{ _html=injectView(b64utf8(DATA[id]), id); }
+  catch(e){ spinFail("报表内容解析失败，请点重试"); return; }
+  renderFrame(id,_html);
 }
+/* —— 报表渲染：优先 document.write，srcdoc 兜底；不再只等 load 事件 —— */
+var spinT=null, spinMsg=null;
+function spinOn(){
+  if(spinT){clearTimeout(spinT);spinT=null;}
+  if(!spinMsg) spinMsg=document.getElementById('spinMsg');
+  spinner.className='spinner on loading';
+  if(spinMsg) spinMsg.textContent='正在打开报表…';
+  if(frame) frame.style.visibility='visible';
+}
+function spinOff(){
+  if(spinT){clearTimeout(spinT);spinT=null;}
+  spinner.className='spinner';
+}
+function spinFail(msg){
+  if(spinT){clearTimeout(spinT);spinT=null;}
+  spinner.className='spinner on err';
+  if(!spinMsg) spinMsg=document.getElementById('spinMsg');
+  if(spinMsg) spinMsg.textContent=msg||'页面没能打开';
+}
+function renderFrame(id,html){
+  var done=false, t0=(new Date()).getTime();
+  function ok(){ if(done) return; done=true; spinOff(); }
+  frame.onload=ok;
+  var wrote=false;
+  try{
+    var d=frame.contentDocument;
+    if(d){ d.open(); d.write(html); d.close(); wrote=true; }
+  }catch(e){ wrote=false; }
+  if(!wrote){
+    try{ frame.removeAttribute('srcdoc'); frame.setAttribute('srcdoc',html); }
+    catch(e){ spinFail('当前浏览器无法渲染报表'); return; }
+  }
+  (function poll(){
+    if(done) return;
+    var d=null; try{ d=frame.contentDocument; }catch(e){}
+    if(d && d.body && d.body.children.length>0 && (d.body.textContent||'').length>300){ ok(); return; }
+    if((new Date()).getTime()-t0>12000){ spinFail('加载超时，请检查网络后点重试'); done=true; return; }
+    setTimeout(poll,150);
+  })();
+}
+(function(){
+  var rb=document.getElementById('spinRetry');
+  if(rb) rb.onclick=function(){
+    var t=curTab; if(!t || !allowed(t)) t=firstAllowed();
+    if(!t){ toast('当前账号没有可查看的报表'); return; }
+    loaded=null; open(t);
+  };
+})();
 /* 二级页下钻：报表页里的总览卡片通过 postMessage 交给门户路由 */
 var DRILLMAP={r_ovw:"ovw"};
 function navTitle(id){for(var i=0;i<NAV.length;i++)if(NAV[i].id===id)return NAV[i].n;return id;}
